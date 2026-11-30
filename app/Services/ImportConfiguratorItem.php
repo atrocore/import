@@ -48,6 +48,7 @@ class ImportConfiguratorItem extends Base
 
         if (!empty($collection[0])) {
             $this->getImportFeedService()->putAttributesToMetadata($collection[0]->get('importFeedId'));
+            $this->getImportFeedService()->putSubtypeFieldsToMetadata($collection[0]->get('importFeedId'));
             foreach ($collection as $entity) {
                 $entity->_withAttributesMetadata = true;
             }
@@ -64,6 +65,7 @@ class ImportConfiguratorItem extends Base
 
         if (empty($entity->_withAttributesMetadata)) {
             $this->getImportFeedService()->putAttributesToMetadata($importFeed->get('id'));
+            $this->getImportFeedService()->putSubtypeFieldsToMetadata($importFeed->get('id'));
         }
 
         $entity->set('entity', $importFeed->get('entity'));
@@ -133,6 +135,8 @@ class ImportConfiguratorItem extends Base
 
     public function getFieldType(Entity $entity, Entity $importConfiguratorEntity): string
     {
+        $this->getImportFeedService()->putSubtypeFieldToMetadata((string)$entity->get('entity'), (string)$importConfiguratorEntity->get('name'));
+
         return $this->getMetadata()->get(['entityDefs', $entity->get('entity'), 'fields', $importConfiguratorEntity->get('name'), 'type'], 'varchar');
     }
 

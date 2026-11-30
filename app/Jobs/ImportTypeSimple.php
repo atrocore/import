@@ -212,6 +212,10 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
             $this->getService('ImportFeed')->putAttributesToMetadata($importFeedId);
         }
 
+        if ($this->getMetadata()->get("scopes.$scope.hasSubtypeFields")) {
+            $this->getService('ImportFeed')->putSubtypeFieldsToMetadata($importFeedId);
+        }
+
         // prepare file row
         $fileRow = (int)(($data['rowNumberPart'] ?? 0) + ($data['offset'] ?? 1));
         $this->getMemoryStorage()->set('importRowNumber', $fileRow);

@@ -23,6 +23,7 @@ use Atro\Core\FileStorage\FileStorageInterface;
 use Atro\Core\Templates\Services\Base;
 use Atro\Core\Utils\IdGenerator;
 use Atro\Core\Utils\Language;
+use Atro\Core\Utils\Metadata;
 use Atro\Core\Utils\Util;
 use Atro\Entities\File;
 use Atro\Entities\Folder;
@@ -114,6 +115,58 @@ class ImportFeed extends Base
                 $this->getLanguage()->set($entityName, 'fields', $name, $attributeDefs['label']);
             }
         }
+    }
+
+    /**
+     * The fields of the subtypes imported by the feed, named "<Subtype>_<field>", become the fields of its entity, the
+     * supertype, as the attributes do.
+     */
+    public function putSubtypeFieldsToMetadata(string $importFeedId): void
+    {
+        $importFeed = $this->getEntityManager()->getEntity('ImportFeed', $importFeedId);
+        if (empty($importFeed) || empty($this->getMetadata()->get(['scopes', $importFeed->get('entity'), 'hasSubtypeFields']))) {
+            return;
+        }
+
+        foreach ($this->getEntityManager()->getRepository('ImportConfiguratorItem')->getNames($importFeedId) as $name) {
+            $this->putSubtypeFieldToMetadata((string)$importFeed->get('entity'), (string)$name);
+        }
+    }
+
+    /**
+     * Makes a field of a subtype, named "<Subtype>_<field>", a field of the supertype. False if the name is not the one of
+     * a field of a subtype that can be imported.
+     */
+    public function putSubtypeFieldToMetadata(string $entityName, string $name): bool
+    {
+        $subtypeField = $this->getMetadata()->getSubtypeField($entityName, $name);
+        if ($subtypeField === null || $subtypeField['field'] !== $subtypeField['attribute']) {
+            return false;
+        }
+
+        $subtype = $subtypeField['entityName'];
+        $field = $subtypeField['field'];
+
+        $fieldDefs = $this->getMetadata()->get(['entityDefs', $subtype, 'fields', $field], []);
+        if (!empty($fieldDefs['importDisabled'])) {
+            return false;
+        }
+
+        $fieldDefs = Metadata::prepareSubtypeFieldDefs(
+            $name,
+            $fieldDefs,
+            $this->getMetadata()->get(['entityDefs', $subtype, 'links', $field], [])
+        );
+
+        // the field is written by the import
+        unset($fieldDefs['readOnly']);
+
+        $fieldDefs['subtype'] = $subtype;
+        $fieldDefs['subtypeField'] = $field;
+
+        $this->getMetadata()->set('entityDefs', $entityName, ['fields' => [$name => $fieldDefs]]);
+
+        return true;
     }
 
     public function prepareCollectionForOutput(EntityCollection $collection, array $selectParams = []): void
