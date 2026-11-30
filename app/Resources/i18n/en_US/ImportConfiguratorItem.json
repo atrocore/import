@@ -22,7 +22,8 @@
   "groupOptions": {
     "name": {
       "fields": "Fields",
-      "attributes": "Attributes"
+      "attributes": "Attributes",
+      "subtypeFields": "Subtype Fields"
     }
   },
   "labels": {
@@ -32,12 +33,14 @@
     "additionalInformation": "Additional Information",
     "importByForAttributeValue": "This is only for Attribute of type List or Multi-value list",
     "urlHeaders": "Request Headers",
-    "_addAttribute": "[Add Attribute]"
+    "_addAttribute": "[Add Attribute]",
+    "_addSubtypeField": "[Add Subtype Field]"
   },
   "exceptions": {
     "wrongFieldsNumber": "For search the amount of source fields should be the same as the amount of related entity fields.",
     "wrongForeignFieldsNumber": "For insert the amount of source fields should be the same as the amount of related entity fields.",
-    "foreignColumnsAndFieldsEmpty": "Source Field(s) and Related entity field(s) cannot be empty."
+    "foreignColumnsAndFieldsEmpty": "Source Field(s) and Related entity field(s) cannot be empty.",
+    "subtypeFieldCannotBeIdentifier": "A subtype field cannot be an identifier."
   },
   "tooltips": {
     "column": "This(these) field value(s) will be used to search if related data record already exists.",

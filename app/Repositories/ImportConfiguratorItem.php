@@ -15,6 +15,7 @@ namespace Import\Repositories;
 
 use Atro\Core\Exceptions\BadRequest;
 use Atro\Core\Templates\Repositories\Base;
+use Doctrine\DBAL\ParameterType;
 use Espo\ORM\Entity;
 
 class ImportConfiguratorItem extends Base
@@ -32,10 +33,36 @@ class ImportConfiguratorItem extends Base
         return $type;
     }
 
+    /**
+     * The names of the fields imported by the configurator items of the import feed.
+     */
+    public function getNames(string $importFeedId): array
+    {
+        return $this->getDbal()->createQueryBuilder()
+            ->select('DISTINCT name')
+            ->from('import_configurator_item')
+            ->where('import_feed_id = :importFeedId')
+            ->andWhere('deleted = :false')
+            ->setParameter('importFeedId', $importFeedId)
+            ->setParameter('false', false, ParameterType::BOOLEAN)
+            ->fetchFirstColumn();
+    }
+
     protected function beforeSave(Entity $entity, array $options = [])
     {
         if (empty($importFeed = $entity->get('importFeed'))) {
             throw new BadRequest('ImportFeed is required for Configurator item.');
+        }
+
+        $isSubtypeField = $this
+            ->container
+            ->get('serviceFactory')
+            ->create('ImportFeed')
+            ->putSubtypeFieldToMetadata((string)$importFeed->get('entity'), (string)$entity->get('name'));
+
+        // a record is found by the fields of the supertype only
+        if ($isSubtypeField && !empty($entity->get('entityIdentifier'))) {
+            throw new BadRequest($this->container->get('language')->translate('subtypeFieldCannotBeIdentifier', 'exceptions', 'ImportConfiguratorItem'));
         }
 
         $this->checkIfVirtualFieldIsIdentifier($entity, $importFeed);

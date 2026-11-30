@@ -25,6 +25,12 @@ Espo.define('import:views/import-feed/record/panels/configurator-items', 'views/
                         this.getMetadata().data.entityDefs[model.get('entity')].fields[model.get('name')] = model.get('fieldDefs');
                         this.getLanguage().data[model.get('entity')].fields[model.get('name')] = model.get('fieldDefs').label;
                     }
+
+                    // the views of the item take a field of a subtype, named "<Subtype>_<field>", as a field of the entity
+                    const fieldDefs = model.get('fieldDefs');
+                    if (fieldDefs && fieldDefs.subtype && fieldDefs.name === model.get('name')) {
+                        this.getMetadata().data.entityDefs[model.get('entity')].fields[model.get('name')] = fieldDefs;
+                    }
                 })
             });
 
