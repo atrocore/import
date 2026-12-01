@@ -22,7 +22,8 @@
   "groupOptions": {
     "name": {
       "fields": "Mezők",
-      "attributes": "Attribútumok"
+      "attributes": "Attribútumok",
+      "subtypeFields": "Altípusmezők"
     }
   },
   "labels": {
@@ -32,12 +33,14 @@
     "additionalInformation": "További információ",
     "importByForAttributeValue": "Ez csak Lista vagy Többértékű lista típusú Attribútum esetén használható",
     "urlHeaders": "Kérésfejlécek",
-    "_addAttribute": "[Attribútum hozzáadása]"
+    "_addAttribute": "[Attribútum hozzáadása]",
+    "_addSubtypeField": "[Altípusmező hozzáadása]"
   },
   "exceptions": {
     "wrongFieldsNumber": "Kereséshez a forrásmezők számának meg kell egyeznie a kapcsolódó entitás mezőinek számával.",
     "wrongForeignFieldsNumber": "Beszúráshoz a forrásmezők számának meg kell egyeznie a kapcsolódó entitás mezőinek számával.",
-    "foreignColumnsAndFieldsEmpty": "A forrásmező(k) és a kapcsolódó entitás mező(i) nem lehet(nek) üres(ek)."
+    "foreignColumnsAndFieldsEmpty": "A forrásmező(k) és a kapcsolódó entitás mező(i) nem lehet(nek) üres(ek).",
+    "subtypeFieldCannotBeIdentifier": "Az altípusmező nem lehet azonosító."
   },
   "tooltips": {
     "column": "Ezt/ezeket a mezőértéke(ke)t a rendszer annak ellenőrzésére használja, hogy létezik-e már a kapcsolódó adatrekord.",
