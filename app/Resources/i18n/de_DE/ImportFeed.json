@@ -126,7 +126,9 @@
     "noEntityFound": "Kein Datensatz für die zugehörige Entität '%s' gefunden.",
     "listSeparatorNotAllowed": "Die Verwendung des Trennzeichens für Listenwerte im Wert für das Feld '%s' ist nicht erlaubt.",
     "noEntityIdentifier": "Bitte wählen Sie die Identifizierungs-Spalte für den Konfigurator.",
-    "noSuchType": "Der Typ '%s' existiert nicht."
+    "noSuchType": "Der Typ '%s' existiert nicht.",
+    "typeIsRequired": "Der Typ ist erforderlich.",
+    "typeCannotBeChanged": "Der Typ kann nicht geändert werden."
   },
   "options": {
     "repeatProcessing": {
