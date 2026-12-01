@@ -22,7 +22,8 @@
   "groupOptions": {
     "name": {
       "fields": "Campi",
-      "attributes": "Attributi"
+      "attributes": "Attributi",
+      "subtypeFields": "Campi di sottotipo"
     }
   },
   "labels": {
@@ -32,12 +33,14 @@
     "additionalInformation": "Informazioni aggiuntive",
     "importByForAttributeValue": "Questo è solo per gli attributi di tipo Elenco o Elenco a più valori.",
     "urlHeaders": "Intestazioni della richiesta",
-    "_addAttribute": "[Aggiungi attributo]"
+    "_addAttribute": "[Aggiungi attributo]",
+    "_addSubtypeField": "[Aggiungi campo di sottotipo]"
   },
   "exceptions": {
     "wrongFieldsNumber": "Per la ricerca, la quantità di campi sorgente dovrebbe essere uguale alla quantità di campi entità correlati.",
     "wrongForeignFieldsNumber": "Per l'inserimento, la quantità di campi sorgente dovrebbe essere uguale alla quantità di campi entità correlati.",
-    "foreignColumnsAndFieldsEmpty": "Il campo (o i campi) sorgente e il campo (o i campi) dell'entità correlata non possono essere vuoti."
+    "foreignColumnsAndFieldsEmpty": "Il campo (o i campi) sorgente e il campo (o i campi) dell'entità correlata non possono essere vuoti.",
+    "subtypeFieldCannotBeIdentifier": "Un campo di sottotipo non può essere un identificatore."
   },
   "tooltips": {
     "column": "Questo(i) valore(i) di campo verrà utilizzato per cercare se esiste già un record di dati correlato.",
