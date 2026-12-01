@@ -26,12 +26,14 @@
     "additionalInformation": "Додаткова інформація",
     "importByForAttributeValue": "Це лише для атрибутів типу List або Multi-value list",
     "urlHeaders": "Заголовки запиту",
-    "_addAttribute": "[Додати атрибут]."
+    "_addAttribute": "[Додати атрибут].",
+    "_addSubtypeField": "[Додати поле підтипу]"
   },
   "exceptions": {
     "wrongFieldsNumber": "Для пошуку кількість вихідних полів має бути такою самою, як кількість полів пов'язаних сутностей.",
     "wrongForeignFieldsNumber": "Для вставки кількість вихідних полів має бути такою самою, як кількість пов'язаних полів об'єкта.",
-    "foreignColumnsAndFieldsEmpty": "Поле(я) джерела і поле(я) пов'язаної сутності не можуть бути порожніми."
+    "foreignColumnsAndFieldsEmpty": "Поле(я) джерела і поле(я) пов'язаної сутності не можуть бути порожніми.",
+    "subtypeFieldCannotBeIdentifier": "Поле підтипу не може бути ідентифікатором."
   },
   "tooltips": {
     "column": "Це(ці) значення поля будуть використовуватися для пошуку, якщо відповідний запис даних вже існує.",
@@ -45,7 +47,8 @@
   "groupOptions": {
     "name": {
       "fields": "Поля",
-      "attributes": "Атрибути"
+      "attributes": "Атрибути",
+      "subtypeFields": "Поля підтипу"
     }
   }
 }
