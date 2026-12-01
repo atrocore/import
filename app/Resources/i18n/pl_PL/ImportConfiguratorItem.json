@@ -26,12 +26,14 @@
     "additionalInformation": "Dodatkowe informacje",
     "importByForAttributeValue": "Dotyczy tylko atrybutu typu Lista lub Lista wielowartościowa",
     "urlHeaders": "Nagłówki żądań",
-    "_addAttribute": "[Dodaj atrybut]"
+    "_addAttribute": "[Dodaj atrybut]",
+    "_addSubtypeField": "[Dodaj pole podtypu]"
   },
   "exceptions": {
     "wrongFieldsNumber": "Dla wyszukiwania liczba pól źródłowych powinna być taka sama jak liczba pól powiązanej encji.",
     "wrongForeignFieldsNumber": "Dla wstawiania liczba pól źródłowych powinna być taka sama jak liczba pól powiązanej encji.",
-    "foreignColumnsAndFieldsEmpty": "Pola źródłowe i Pola powiązanej encji nie mogą być puste."
+    "foreignColumnsAndFieldsEmpty": "Pola źródłowe i Pola powiązanej encji nie mogą być puste.",
+    "subtypeFieldCannotBeIdentifier": "Pole podtypu nie może być identyfikatorem."
   },
   "tooltips": {
     "column": "Ta(te) wartość(i) pola będą używane do wyszukiwania, czy rekord danych powiązanych już istnieje.",
@@ -45,7 +47,8 @@
   "groupOptions": {
     "name": {
       "attributes": "Atrybut",
-      "fields": "Pola"
+      "fields": "Pola",
+      "subtypeFields": "Pola podtypu"
     }
   }
 }
