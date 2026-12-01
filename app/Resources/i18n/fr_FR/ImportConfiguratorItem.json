@@ -26,12 +26,14 @@
     "additionalInformation": "Informations complémentaires",
     "importByForAttributeValue": "Ceci n'est valable que pour les attributs de type liste ou liste multi-valeurs",
     "urlHeaders": "En-têtes de la demande",
-    "_addAttribute": "[Ajouter un attribut]"
+    "_addAttribute": "[Ajouter un attribut]",
+    "_addSubtypeField": "[Ajouter un champ de sous-type]"
   },
   "exceptions": {
     "wrongFieldsNumber": "Pour la recherche, le nombre de champs sources doit être le même que le nombre de champs d'entités liées.",
     "wrongForeignFieldsNumber": "Pour l'insertion, le nombre de champs sources doit être le même que le nombre de champs d'entités liées.",
-    "foreignColumnsAndFieldsEmpty": "Le(s) champ(s) source et le(s) champ(s) entité(s) liée(s) ne peuvent pas être vides."
+    "foreignColumnsAndFieldsEmpty": "Le(s) champ(s) source et le(s) champ(s) entité(s) liée(s) ne peuvent pas être vides.",
+    "subtypeFieldCannotBeIdentifier": "Un champ de sous-type ne peut pas être un identifiant."
   },
   "tooltips": {
     "column": "Cette (ces) valeur(s) de champ sera (seront) utilisée(s) pour rechercher si l'enregistrement de données correspondant existe déjà.",
@@ -45,7 +47,8 @@
   "groupOptions": {
     "name": {
       "fields": "Champs",
-      "attributes": "Attributs"
+      "attributes": "Attributs",
+      "subtypeFields": "Champs de sous-type"
     }
   }
 }
