@@ -9,7 +9,6 @@
     "headerRowNumber": "Номер строки заголовка",
     "dataStartRowNumber": "Номер строки начала данных",
     "isActive": "Активный",
-    "scheduledJobs": "Задания планировщика",
     "configuratorItems": "Конфигуратор",
     "delimiter": "Разделитель значений списка",
     "feedPayload": "Параметры",

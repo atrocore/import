@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Import\ActionTypes;
 
-use Atro\ActionTypes\AbstractBulkAction;
+use Atro\Core\ActionTypes\AbstractBulkAction;
 use Espo\ORM\Entity;
 
 class ReImportFailedJob extends AbstractBulkAction

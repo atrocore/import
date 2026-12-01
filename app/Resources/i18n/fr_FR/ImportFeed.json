@@ -34,7 +34,6 @@
     "skipMissingSourceFields": "Ignorer les champs source manquants",
     "markForNoRelation": "Marqueur pour \"pas de relation\"",
     "fieldDelimiterForRelation": "Délimiteur de champ pour la relation",
-    "scheduledJobs": "Jobs programmés",
     "type": "Type de source",
     "processingType": "Type de traitement",
     "rootNode": "Nœud racine",

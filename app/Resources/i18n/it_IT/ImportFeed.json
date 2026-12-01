@@ -40,7 +40,6 @@
     "skipValue": "Marcatore per il valore saltato",
     "skipMissingSourceFields": "Salta i campi sorgente mancanti",
     "fieldDelimiterForRelation": "Delimitatore di campo per la relazione",
-    "scheduledJobs": "Lavoro programmato",
     "executeAs": "Esegui come",
     "feedPayload": "Carico utile"
   },

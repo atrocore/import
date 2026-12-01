@@ -40,7 +40,6 @@
     "skipValue": "Marcador de valor omitido",
     "skipMissingSourceFields": "Omitir campos fuente ausentes",
     "fieldDelimiterForRelation": "Delimitador de campo para la relación",
-    "scheduledJobs": "Tareas programadas",
     "executeAs": "Ejecutar como",
     "feedPayload": "Carga útil"
   },
