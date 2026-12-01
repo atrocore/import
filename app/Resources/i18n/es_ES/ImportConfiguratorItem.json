@@ -22,7 +22,8 @@
   "groupOptions": {
     "name": {
       "fields": "Campos",
-      "attributes": "Atributo"
+      "attributes": "Atributo",
+      "subtypeFields": "Campos de subtipo"
     }
   },
   "labels": {
@@ -32,12 +33,14 @@
     "additionalInformation": "Información adicional",
     "importByForAttributeValue": "Esto es sólo para Atributo de tipo Lista o Lista multivalor",
     "urlHeaders": "Encabezados de solicitud",
-    "_addAttribute": "[Añadir atributo]"
+    "_addAttribute": "[Añadir atributo]",
+    "_addSubtypeField": "[Añadir campo de subtipo]"
   },
   "exceptions": {
     "wrongFieldsNumber": "Para la búsqueda, la cantidad de campos fuente debe ser la misma que la cantidad de campos de entidad relacionados.",
     "wrongForeignFieldsNumber": "Para la inserción, la cantidad de campos fuente debe ser la misma que la cantidad de campos de entidad relacionados.",
-    "foreignColumnsAndFieldsEmpty": "Los campos Fuente y Entidad relacionada no pueden estar vacíos."
+    "foreignColumnsAndFieldsEmpty": "Los campos Fuente y Entidad relacionada no pueden estar vacíos.",
+    "subtypeFieldCannotBeIdentifier": "Un campo de subtipo no puede ser un identificador."
   },
   "tooltips": {
     "column": "Este(estos) valor(es) de campo se utilizará(n) para buscar si ya existe un registro de datos relacionado.",
