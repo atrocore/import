@@ -126,7 +126,9 @@
     "noEntityFound": "Не знайдено запис даних для пов'язаної сутності '%s'.",
     "listSeparatorNotAllowed": "Використання роздільника значень списку в значенні поля '%s' не допускається.",
     "noEntityIdentifier": "Будь ласка, виберіть стовпчик Ідентифікатор для конфігуратора.",
-    "noSuchType": "Тип «%s» не існує."
+    "noSuchType": "Тип «%s» не існує.",
+    "typeIsRequired": "Тип є обов'язковим.",
+    "typeCannotBeChanged": "Тип не можна змінити."
   },
   "options": {
     "repeatProcessing": {
