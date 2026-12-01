@@ -126,7 +126,9 @@
     "noEntityFound": "Aucun enregistrement de données n'a été trouvé pour l'entité liée \"%s\".",
     "listSeparatorNotAllowed": "L'utilisation du séparateur de valeur de liste dans la valeur du champ \"%s\" n'est pas autorisée.",
     "noEntityIdentifier": "Veuillez choisir la colonne Identifiant pour le configurateur.",
-    "noSuchType": "Le type « %s » n’existe pas."
+    "noSuchType": "Le type « %s » n’existe pas.",
+    "typeIsRequired": "Le type est obligatoire.",
+    "typeCannotBeChanged": "Le type ne peut pas être modifié."
   },
   "options": {
     "repeatProcessing": {
