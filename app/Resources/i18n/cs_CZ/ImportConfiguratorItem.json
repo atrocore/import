@@ -26,12 +26,14 @@
     "additionalInformation": "Další informace",
     "importByForAttributeValue": "Toto platí pouze pro atribut typu Seznam nebo Vícehodnotový seznam.",
     "urlHeaders": "Záhlaví žádosti",
-    "_addAttribute": "[Přidat atribut]"
+    "_addAttribute": "[Přidat atribut]",
+    "_addSubtypeField": "[Přidat pole podtypu]"
   },
   "exceptions": {
     "wrongFieldsNumber": "Pro vyhledávání by mělo být množství zdrojových polí stejné jako množství polí souvisejících entit.",
     "wrongForeignFieldsNumber": "Při vkládání by množství zdrojových polí mělo být stejné jako množství polí souvisejících entit.",
-    "foreignColumnsAndFieldsEmpty": "Zdrojové pole (pole) a pole související entity nemohou být prázdná."
+    "foreignColumnsAndFieldsEmpty": "Zdrojové pole (pole) a pole související entity nemohou být prázdná.",
+    "subtypeFieldCannotBeIdentifier": "Pole podtypu nemůže být identifikátorem."
   },
   "tooltips": {
     "column": "Hodnota(y) tohoto(těchto) pole bude(ou) použita(y) k vyhledávání, pokud již existuje související datový záznam.",
@@ -45,7 +47,8 @@
   "groupOptions": {
     "name": {
       "fields": "Pole",
-      "attributes": "Atributy"
+      "attributes": "Atributy",
+      "subtypeFields": "Pole podtypů"
     }
   }
 }
