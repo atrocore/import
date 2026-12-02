@@ -1,0 +1,9 @@
+{
+  "import": {
+    "className": "\\Import\\ActionTypes\\Import"
+  },
+  "reImportFailedJob": {
+    "className": "\\Import\\ActionTypes\\ReImportFailedJob",
+    "filterable": true
+  }
+}

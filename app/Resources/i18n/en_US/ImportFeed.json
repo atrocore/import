@@ -40,7 +40,6 @@
     "skipValue": "Marker for Skipped Value",
     "skipMissingSourceFields": "Skip Missing Source Fields",
     "fieldDelimiterForRelation": "Field Delimiter for Relation",
-    "scheduledJobs": "Scheduled Jobs",
     "executeAs": "Execute As",
     "feedPayload": "Payload"
   },

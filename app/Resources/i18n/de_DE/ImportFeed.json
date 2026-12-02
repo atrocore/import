@@ -34,7 +34,6 @@
     "skipValue": "Markierung für übersprungenen Wert",
     "skipMissingSourceFields": "Fehlende Quellfelder überspringen",
     "fieldDelimiterForRelation": "Feldtrennzeichen für Relation",
-    "scheduledJobs": "Geplante Aufträge",
     "feedPayload": "Nutzlast",
     "rootNode": "Wurzelknoten",
     "importFile": "Daten-Datei",

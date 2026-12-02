@@ -34,7 +34,6 @@
     "skipValue": "Маркер для пропущеного значення",
     "skipMissingSourceFields": "Пропускати відсутні вихідні поля",
     "fieldDelimiterForRelation": "Роздільник полів для зв'язку",
-    "scheduledJobs": "Заплановані роботи",
     "feedPayload": "корисне навантаження",
     "type": "Тип джерела постачання",
     "executeAs": "Виконати як",

@@ -753,7 +753,7 @@ class ImportFeed extends Base
                 return false;
             }
             try {
-                $className = $this->getMetadata()->get(['app', 'jobTypes', $type, 'handler']);
+                $className = $this->getMetadata()->get(['app', 'jobTypes', $type]);
                 $this->container->get($className)->runNow($data);
                 $importJob->set('state', 'Success');
             } catch (\Throwable $e) {
@@ -831,12 +831,7 @@ class ImportFeed extends Base
 
     public function getImportTypeService(ImportFeedEntity $feed): JobInterface
     {
-        $className = $this->getMetadata()->get([
-            'app',
-            'jobTypes',
-            'ImportType' . ucfirst($feed->get('type')),
-            'handler'
-        ]);
+        $className = $this->getMetadata()->get(['app', 'jobTypes', 'ImportType' . ucfirst($feed->get('type'))]);
 
         return $this->container->get($className);
     }

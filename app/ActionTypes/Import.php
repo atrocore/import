@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Import\ActionTypes;
 
-use Atro\ActionTypes\AbstractAction;
+use Atro\Core\ActionTypes\AbstractAction;
 use Atro\DTOs\ActionResultDTO;
 use Atro\Entities\ActionExecution;
 use Espo\ORM\Entity;

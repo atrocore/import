@@ -126,16 +126,6 @@ class Metadata extends AbstractMetadataListener
             }
         }
 
-        if (empty($data['entityDefs']['ScheduledJob']['fields']['maximumDaysForJobExist']['conditionalProperties']['visible'])) {
-            $data['entityDefs']['ScheduledJob']['fields']['maximumDaysForJobExist']['conditionalProperties']['visible']['conditionGroup'][0] = [
-                'type'      => 'in',
-                'attribute' => 'type',
-                'value'     => ['ImportJobRemove']
-            ];
-        } else {
-            $data['entityDefs']['ScheduledJob']['fields']['maximumDaysForJobExist']['conditionalProperties']['visible']['conditionGroup'][0]['value'][] = 'ImportJobRemove';
-        }
-
         foreach (Util::scanDir(CreateImportProcessingType::DIR) as $fileName) {
             $type = str_replace('.php', '', $fileName);
 

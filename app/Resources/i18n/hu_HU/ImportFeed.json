@@ -40,7 +40,6 @@
     "skipValue": "Kihagyott érték jelölője",
     "skipMissingSourceFields": "Hiányzó forrásmezők kihagyása",
     "fieldDelimiterForRelation": "Kapcsolat mezőelválasztója",
-    "scheduledJobs": "Ütemezett feladatok",
     "executeAs": "Végrehajtás mint",
     "feedPayload": "Adattartalom"
   },

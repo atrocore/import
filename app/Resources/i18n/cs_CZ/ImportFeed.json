@@ -77,8 +77,7 @@
     "connection": "Připojení",
     "file": "Soubor",
     "isActive": "Aktivní",
-    "fileDataAction": "Akce",
-    "scheduledJobs": "Naplánované úlohy"
+    "fileDataAction": "Akce"
   },
   "boolFilters": {
     "onlyImportFailed7Days": "Pouze importovat kanály, které selhaly během posledních 7 dní",

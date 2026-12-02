@@ -23,8 +23,6 @@
   "disabledFieldsForCopyConfigurations": [
     "importJobs",
     "importJobsIds",
-    "scheduledJobs",
-    "scheduledJobsIds",
     "configuratorItemsIds"
   ],
   "hideFieldTypeFilters": true,
