@@ -61,7 +61,7 @@ Espo.define('import:views/import-configurator-item/fields/import-by', 'views/fie
                         translatedOptions[name + 'Id'] = this.translate(name, 'fields', foreignEntity) + ` (${this.translate('id', 'fields', 'Global')})`;
                     } else if (
                         data.type
-                        && ['bool', 'enum', 'varchar', 'email', 'float', 'int', 'text', 'wysiwyg', 'markdown'].includes(data.type)
+                        && ['bool', 'enum', 'varchar', 'url', 'email', 'float', 'int', 'text', 'wysiwyg', 'markdown'].includes(data.type)
                         && !data.disabled
                         && !data.importDisabled
                     ) {
