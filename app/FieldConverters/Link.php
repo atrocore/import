@@ -23,7 +23,7 @@ use Import\Core\RecordWriter;
 
 class Link extends Varchar
 {
-    const ALLOWED_TYPES = ['bool', 'enum', 'varchar', 'float', 'int', 'text', 'wysiwyg'];
+    const ALLOWED_TYPES = ['bool', 'enum', 'varchar', 'url', 'float', 'int', 'text', 'wysiwyg'];
 
     public const MEMORY_FOREIGN_KEYS = 'loaded_exists_foreign_entities_keys';
     public const MEMORY_WHERE_FOREIGN_KEYS = 'loaded_exists_foreign_entities_by_where_keys';
