@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Import\Services;
 
 use Atro\Core\Exceptions\Forbidden;
+use Atro\Core\Exceptions\NotFound;
 use Atro\Core\Templates\Services\Subtype;
 use Espo\ORM\Entity;
 use Import\Services\ImportFeed as ImportFeedService;
@@ -21,11 +22,9 @@ use Import\Jobs\ImportTypeHttpJobCreator;
 
 class ImportFeedTypeHttp extends Subtype
 {
-    public function generateSourceFields(Entity $importFeed): array
+    public function generateSourceFields(string $importFeedId): array
     {
-        if (!$this->container->get('acl')->check($importFeed, 'edit')) {
-            throw new Forbidden();
-        }
+        $importFeed = $this->getImportFeed($importFeedId);
 
         $httpUrl = $this->container->get('twig')
             ->renderTemplate((string)$importFeed->getSubtype()->get('httpUrl'), ['total' => 5, 'limit' => 5, 'offset' => 0]);
@@ -55,16 +54,28 @@ class ImportFeedTypeHttp extends Subtype
         ];
     }
 
-    public function generateURL(Entity $importFeed): string
+    public function generateURL(string $importFeedId): string
     {
-        if (!$this->container->get('acl')->check($importFeed, 'edit')) {
-            throw new Forbidden();
-        }
+        $importFeed = $this->getImportFeed($importFeedId);
 
         $connectionType = $this->container->get(ImportTypeHttpJobCreator::class)
             ->createConnection($importFeed->getSubtype()->get('connectionId'));
 
         return $connectionType->generateUrlForEntity($importFeed->get('entity'));
+    }
+
+    protected function getImportFeed(string $importFeedId): Entity
+    {
+        $importFeed = $this->getImportFeedService()->getEntity($importFeedId);
+        if (empty($importFeed)) {
+            throw new NotFound();
+        }
+
+        if (!$this->container->get('acl')->check($importFeed, 'edit')) {
+            throw new Forbidden();
+        }
+
+        return $importFeed;
     }
 
     protected function getImportFeedService(): ImportFeedService

@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace Import\Handlers\ImportFeedTypeHttp;
 
-use Atro\Core\Exceptions\NotFound;
 use Atro\Core\Http\Response\JsonResponse;
 use Atro\Core\Routing\Route;
 use Atro\Handlers\AbstractHandler;
@@ -84,11 +83,6 @@ class DetectSourceFieldsHandler extends AbstractHandler
 {
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $importFeed = $this->getEntityManager()->getEntity('ImportFeed', $request->getAttribute('id'));
-        if (empty($importFeed)) {
-            throw new NotFound();
-        }
-
-        return new JsonResponse($this->getRecordService('ImportFeedTypeHttp')->generateSourceFields($importFeed));
+        return new JsonResponse($this->getRecordService('ImportFeedTypeHttp')->generateSourceFields($request->getAttribute('id')));
     }
 }
