@@ -41,7 +41,16 @@
     "importFeedTypeSimples": "Importfed-Typ Einfach",
     "executeAs": "Ausführen als",
     "files": "Dateien",
-    "sourceFields": "Quellfelder"
+    "sourceFields": "Quellfelder",
+    "mergeResponses": "Antworten zusammenführen",
+    "importHttpHeaders": "Headers",
+    "httpConnectionName": "Name der Verbindung",
+    "httpOffset": "Anfrage-Offset",
+    "httpLimit": "Anfrage-Limit",
+    "httpBody": "Anfrageinhalt",
+    "httpTotal": "Gesamtanzahl Anfrage-Datensätze",
+    "httpUrl": "URL",
+    "httpMethod": "Methode"
   },
   "labels": {
     "excelFormatWarning": "Die Excel-Datei wird vollständig in den Arbeitsspeicher geladen und verarbeitet. Der Import komplexer Dateien hängt von Ihren Serverressourcen ab. Bei großen Dateien empfehlen wir daher die Verwendung von CSV, da diese Dateien zeilenweise verarbeitet werden.",
@@ -77,10 +86,16 @@
     "Failed": "Fehlgeschlagen",
     "Canceled": "Abgebrochen",
     "wrongTypeForCreatingFromExportFeed": "Es ist jetzt nur noch für den Export-Feed-Typ 'Datei' verfügbar.",
-    "createImportJobs": "Importaufträge für %s erstellen"
+    "createImportJobs": "Importaufträge für %s erstellen",
+    "http": "HTTP Anfrage",
+    "execute": "Ausführen",
+    "generateURL": "URL generieren",
+    "generateSourceFields": "Quellfelder generieren"
   },
   "messages": {
-    "importNow": "Möchten Sie wirklich die Daten aus der ausgewählten Quelle importieren?"
+    "importNow": "Möchten Sie wirklich die Daten aus der ausgewählten Quelle importieren?",
+    "confirmUrlGeneration": "Sind Sie sicher, dass Sie eine URL generieren wollen?",
+    "confirmSourceFieldsGeneration": "Sind Sie sicher, dass Sie eine Quellfelder generieren wollen?"
   },
   "exceptions": {
     "fileIdIsEmpty": "Sie müssen eine Datei im Feed festlegen, um ihn auszuführen",
@@ -126,7 +141,8 @@
     "noEntityFound": "Kein Datensatz für die zugehörige Entität '%s' gefunden.",
     "listSeparatorNotAllowed": "Die Verwendung des Trennzeichens für Listenwerte im Wert für das Feld '%s' ist nicht erlaubt.",
     "noEntityIdentifier": "Bitte wählen Sie die Identifizierungs-Spalte für den Konfigurator.",
-    "noSuchType": "Der Typ '%s' existiert nicht."
+    "noSuchType": "Der Typ '%s' existiert nicht.",
+    "urlOrBodyCannotBeFormed": "URL oder Request Body kann nicht gebildet werden, bitte überprüfen Sie Ihre Parameter für Offset, Limit und Total Records."
   },
   "options": {
     "repeatProcessing": {
@@ -142,7 +158,8 @@
       "configurator": "Konfigurator"
     },
     "type": {
-      "simple": "Datei"
+      "simple": "Datei",
+      "http": "HTTP-Anfrage"
     }
   },
   "tooltips": {
@@ -154,11 +171,15 @@
     "emptyValue": "Der Wert wird als \"leerer\" Wert zusätzlich zur leeren Zelle interpretiert.",
     "skipValue": "Wird als zu übergehender Wert interpretiert.",
     "skipMissingSourceFields": "Wenn aktiviert, bleiben Felder, deren Quellfelder in der Importdatei fehlen, unverändert. Andernfalls schlägt der Import fehl. Fehlende Quellfelder, die als Kennung verwendet werden, führen immer zu einem Fehler.",
-    "executeAs": "Geben Sie an, welchen Benutzer das System für den Import verwenden soll."
+    "executeAs": "Geben Sie an, welchen Benutzer das System für den Import verwenden soll.",
+    "mergeResponses": "Nach dem Herunterladen werden alle Antworten zusammengeführt, bevor die Verarbeitung beginnt. Die Verarbeitung erfolgt in einem einzigen Importauftrag."
   },
   "boolFilters": {
     "onlyImportFailed24Hours": "Nur Import-Feeds, die in den letzten 24 Stunden fehlgeschlagen sind",
     "onlyImportFailed7Days": "Nur Import-Feeds, die in den letzten 7 Tagen fehlgeschlagen sind",
     "onlyImportFailed28Days": "Nur Import-Feeds, die in den letzten 28 Tagen fehlgeschlagen sind"
+  },
+  "links": {
+    "importHttpHeaders": "Headers"
   }
 }

@@ -12,7 +12,9 @@
     "ImportConfiguratorItem": "Конфигуратор",
     "ActionTypeImport": "Действие: Импортный фид",
     "ActionTypeReImportFailedJob": "Действие: Повторить неудавшийся импорт",
-    "ImportFeedTypeSimple": "Импортный фид: файл"
+    "ImportFeedTypeSimple": "Импортный фид: файл",
+    "ImportHttpHeader": "Заголовок импортного фида",
+    "ImportFeedTypeHttp": "Импорт фида: HTTP-запрос"
   },
   "scopeNamesPlural": {
     "ImportFeed": "Импорт фидов",
@@ -21,7 +23,9 @@
     "ImportConfiguratorItem": "Конфигуратор",
     "ActionTypeImport": "Действие: Импортный фид",
     "ActionTypeReImportFailedJob": "Действие: Повторить неудавшийся импорт",
-    "ImportFeedTypeSimple": "Поток импорта: файл"
+    "ImportFeedTypeSimple": "Поток импорта: файл",
+    "ImportHttpHeader": "Заголовки импортного фида",
+    "ImportFeedTypeHttp": "Фид импорта: HTTP-запрос"
   },
   "labels": {
     "importErrorDuring24Hours": "Ошибка импорта Feeds/Executions в течение 24 часов",
@@ -34,6 +38,7 @@
   "subtypeDescriptions": {
     "ImportFeedTypeSimple": "Импортирует данные из загруженного файла CSV, Excel, JSON или XML.",
     "ActionTypeImport": "Запускает импортный фид, при необходимости используя загруженный файл.",
-    "ActionTypeReImportFailedJob": "Повторно запускает неудавшуюся задачу импорта."
+    "ActionTypeReImportFailedJob": "Повторно запускает неудавшуюся задачу импорта.",
+    "ImportFeedTypeHttp": "Импортирует данные из ответов API, при необходимости запрашивая их постранично."
   }
 }

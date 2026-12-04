@@ -2,5 +2,7 @@
   "ConvertedFileGenerator": "\\Import\\Jobs\\ConvertedFileGenerator",
   "ImportJobCreator": "\\Import\\Jobs\\ImportJobCreator",
   "BackgroundFileParser": "\\Import\\Jobs\\BackgroundFileParser",
-  "ImportTypeSimple": "\\Import\\Jobs\\ImportTypeSimple"
+  "ImportTypeSimple": "\\Import\\Jobs\\ImportTypeSimple",
+  "ImportTypeHttpJobCreator": "\\Import\\Jobs\\ImportTypeHttpJobCreator",
+  "ImportTypeHttp": "\\Import\\Jobs\\ImportTypeHttp"
 }

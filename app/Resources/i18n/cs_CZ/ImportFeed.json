@@ -33,7 +33,11 @@
     "simple": "Soubor",
     "Pending": "Čekající",
     "Success": "Úspěch",
-    "Canceled": "Zrušeno"
+    "Canceled": "Zrušeno",
+    "http": "Požadavek HTTP",
+    "execute": "Provést",
+    "generateURL": "Generování adresy URL",
+    "generateSourceFields": "Generování zdrojových polí"
   },
   "fields": {
     "processingType": "Typ zpracování",
@@ -77,7 +81,16 @@
     "connection": "Připojení",
     "file": "Soubor",
     "isActive": "Aktivní",
-    "fileDataAction": "Akce"
+    "fileDataAction": "Akce",
+    "mergeResponses": "Sloučení odpovědí",
+    "httpOffset": "Posunutí požadavku",
+    "httpLimit": "Limit žádosti",
+    "httpTotal": "Záznamy o požadavcích celkem",
+    "httpUrl": "URL",
+    "httpMethod": "Metoda",
+    "httpBody": "Tělo žádosti",
+    "importHttpHeaders": "Záhlaví",
+    "httpConnectionName": "Název připojení"
   },
   "boolFilters": {
     "onlyImportFailed7Days": "Pouze importovat kanály, které selhaly během posledních 7 dní",
@@ -85,7 +98,9 @@
     "onlyImportFailed24Hours": "Pouze importovat kanály, které selhaly během posledních 24 hodin"
   },
   "messages": {
-    "importNow": "Jste si jisti, že chcete importovat data z vybraného zdroje?"
+    "importNow": "Jste si jisti, že chcete importovat data z vybraného zdroje?",
+    "confirmUrlGeneration": "Určitě chcete vygenerovat adresu URL?",
+    "confirmSourceFieldsGeneration": "Jste si jisti, že chcete generovat zdrojová pole?"
   },
   "exceptions": {
     "noEntityIdentifier": "Pro konfigurátor vyberte sloupec Identifier.",
@@ -130,7 +145,8 @@
     "listSeparatorNotAllowed": "Použití oddělovače hodnot seznamu v hodnotě pole \"%s\" není povoleno.",
     "noSuchType": "Typ '%s' neexistuje.",
     "cannotDetermineRecordToDelete": "Nelze určit, který záznam odstranit, protože bylo nalezeno více odpovídajících záznamů. Zkontrolujte konfiguraci importního kanálu nebo v systému odstraňte duplicitní záznamy.",
-    "noRecordsFoundForWithFilter": "V entitě '%s' nebyl nalezen žádný záznam s: %s a filtrem pro pole '%s'."
+    "noRecordsFoundForWithFilter": "V entitě '%s' nebyl nalezen žádný záznam s: %s a filtrem pro pole '%s'.",
+    "urlOrBodyCannotBeFormed": "URL nebo Tělo požadavku nelze vytvořit, zkontrolujte prosím parametry pro záznamy Offset, Limit a Total."
   },
   "options": {
     "repeatProcessing": {
@@ -146,7 +162,8 @@
       "configurator": "Konfigurátor"
     },
     "type": {
-      "simple": "Soubor"
+      "simple": "Soubor",
+      "http": "Požadavek HTTP"
     }
   },
   "tooltips": {
@@ -158,6 +175,10 @@
     "emptyValue": "Hodnota bude interpretována jako \"prázdná\" hodnota.",
     "skipValue": "Bude interpretováno jako hodnota, která má být přeskočena.",
     "skipMissingSourceFields": "Je-li povoleno, pole namapovaná na zdrojová pole, která v importním souboru chybí, zůstanou beze změny. V opačném případě import selže. Chybějící zdrojová pole použitá jako identifikátory vždy způsobí chybu.",
-    "executeAs": "Určete, kterého uživatele má systém použít pro import."
+    "executeAs": "Určete, kterého uživatele má systém použít pro import.",
+    "mergeResponses": "Po stažení se všechny odpovědi před zahájením zpracování sloučí. Zpracování se provádí v rámci jedné importní úlohy."
+  },
+  "links": {
+    "importHttpHeaders": "Záhlaví"
   }
 }

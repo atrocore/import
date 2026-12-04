@@ -11,7 +11,8 @@
     "ImportJob": "Importausführung",
     "ImportJobLog": "Import-Protokoll",
     "ActionTypeImport": "Aktion: Importfeed",
-    "ActionTypeReImportFailedJob": "Aktion: Fehlgeschlagenen Import erneut ausführen"
+    "ActionTypeReImportFailedJob": "Aktion: Fehlgeschlagenen Import erneut ausführen",
+    "ImportHttpHeader": "Import Feed Header"
   },
   "scopeNamesPlural": {
     "ImportFeed": "Import Feeds",
@@ -19,7 +20,8 @@
     "ImportJob": "Importausführungen",
     "ImportJobLog": "Import-Logs",
     "ActionTypeImport": "Aktion: Importfeed",
-    "ActionTypeReImportFailedJob": "Aktion: Fehlgeschlagenen Import erneut ausführen"
+    "ActionTypeReImportFailedJob": "Aktion: Fehlgeschlagenen Import erneut ausführen",
+    "ImportHttpHeader": "Import Feed Headers"
   },
   "labels": {
     "importErrorDuring24Hours": "Fehler bei Importfeeds/Ausführungen während 24 Stunden",
@@ -35,6 +37,7 @@
   "subtypeDescriptions": {
     "ActionTypeImport": "Führt einen Import-Feed aus, optional mit einer hochgeladenen Datei.",
     "ActionTypeReImportFailedJob": "Führt einen fehlgeschlagenen Import-Job erneut aus.",
-    "ImportFeedTypeSimple": "Importiert Daten aus einer hochgeladenen CSV-, Excel-, JSON- oder XML-Datei."
+    "ImportFeedTypeSimple": "Importiert Daten aus einer hochgeladenen CSV-, Excel-, JSON- oder XML-Datei.",
+    "ImportFeedTypeHttp": "Importiert Daten aus API-Antworten und fragt sie bei Bedarf seitenweise ab."
   }
 }

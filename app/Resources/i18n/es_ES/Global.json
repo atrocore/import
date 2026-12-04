@@ -12,7 +12,9 @@
     "ImportJobLog": "Registro de importación",
     "ActionTypeImport": "Acción: Importar alimentación",
     "ActionTypeReImportFailedJob": "Acción: Reimportar trabajo fallido",
-    "ImportFeedTypeSimple": "Fuente de importación: Archivo"
+    "ImportFeedTypeSimple": "Fuente de importación: Archivo",
+    "ImportHttpHeader": "Importar el encabezado del feed",
+    "ImportFeedTypeHttp": "Feed de importación: solicitud HTTP"
   },
   "scopeNamesPlural": {
     "ImportConfiguratorItem": "Configurador",
@@ -21,7 +23,9 @@
     "ImportJobLog": "Importar registros",
     "ActionTypeImport": "Acción: Importar alimentación",
     "ActionTypeReImportFailedJob": "Acción: Reimportar trabajo fallido",
-    "ImportFeedTypeSimple": "Feed de importación: Archivo"
+    "ImportFeedTypeSimple": "Feed de importación: Archivo",
+    "ImportHttpHeader": "Importar cabeceras de alimentación",
+    "ImportFeedTypeHttp": "Fuente de importación: solicitud HTTP"
   },
   "labels": {
     "importErrorDuring24Hours": "Error en las alimentaciones/ejecuciones de importación durante 24 horas",
@@ -34,6 +38,7 @@
   "subtypeDescriptions": {
     "ImportFeedTypeSimple": "Importa datos de un archivo CSV, Excel, JSON o XML cargado.",
     "ActionTypeImport": "Ejecuta una fuente de importación, opcionalmente con un archivo cargado.",
-    "ActionTypeReImportFailedJob": "Vuelve a ejecutar una tarea de importación fallida."
+    "ActionTypeReImportFailedJob": "Vuelve a ejecutar una tarea de importación fallida.",
+    "ImportFeedTypeHttp": "Importa datos de respuestas de API, solicitándolos página por página si es necesario."
   }
 }

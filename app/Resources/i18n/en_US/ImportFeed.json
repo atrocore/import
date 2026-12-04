@@ -41,7 +41,16 @@
     "skipMissingSourceFields": "Skip Missing Source Fields",
     "fieldDelimiterForRelation": "Field Delimiter for Relation",
     "executeAs": "Execute As",
-    "feedPayload": "Payload"
+    "feedPayload": "Payload",
+    "mergeResponses": "Merge responses",
+    "httpOffset": "Request Offset",
+    "httpLimit": "Request Limit",
+    "httpTotal": "Total Request Records",
+    "httpUrl": "URL",
+    "httpMethod": "Method",
+    "httpBody": "Request Body",
+    "importHttpHeaders": "Headers",
+    "httpConnectionName": "Connection Name"
   },
   "labels": {
     "wrongTypeForCreatingFromExportFeed": "It is now only available for the 'File' Export Feed type.",
@@ -77,10 +86,16 @@
     "Running": "Running",
     "Failed": "Failed",
     "Canceled": "Canceled",
-    "createImportJobs": "Create Import Jobs for %s"
+    "createImportJobs": "Create Import Jobs for %s",
+    "http": "HTTP Request",
+    "execute": "Execute",
+    "generateURL": "Generate URL",
+    "generateSourceFields": "Generate Source Fields"
   },
   "messages": {
-    "importNow": "Are you sure you want to import data from the selected source?"
+    "importNow": "Are you sure you want to import data from the selected source?",
+    "confirmUrlGeneration": "Are you sure you want to generate URL?",
+    "confirmSourceFieldsGeneration": "Are you sure you want to generate Source Fields?"
   },
   "exceptions": {
     "noEntityIdentifier": "Please, choose Identifier column for configurator.",
@@ -128,7 +143,8 @@
     "listSeparatorNotAllowed": "The usage of the List Value Separator in the value for the field '%s' is not allowed.",
     "noSuchType": "The type '%s' does not exist.",
     "typeIsRequired": "The type is required.",
-    "typeCannotBeChanged": "The type cannot be changed."
+    "typeCannotBeChanged": "The type cannot be changed.",
+    "urlOrBodyCannotBeFormed": "URL or Request Body cannot be formed, please check your parameters for Offset, Limit and Total records."
   },
   "options": {
     "repeatProcessing": {
@@ -144,7 +160,8 @@
       "configurator": "Configurator"
     },
     "type": {
-      "simple": "File"
+      "simple": "File",
+      "http": "HTTP Request"
     }
   },
   "tooltips": {
@@ -156,11 +173,15 @@
     "emptyValue": "Value will be interpreted as \"empty\" value.",
     "skipValue": "Will be interpreted as value to be skipped.",
     "skipMissingSourceFields": "If enabled, fields mapped to source fields that are missing in the import file are left unchanged. Otherwise, the import fails. Missing identifier source fields always cause an error.",
-    "executeAs": "Specify which user the system should use for the import."
+    "executeAs": "Specify which user the system should use for the import.",
+    "mergeResponses": "Once downloaded, all responses are merged before starting processing. Processing is performed in a single Import Job."
   },
   "boolFilters": {
     "onlyImportFailed24Hours": "Only Import Feeds that failed during last 24 hours",
     "onlyImportFailed7Days": "Only Import Feeds that failed during last 7 days",
     "onlyImportFailed28Days": "Only Import Feeds that failed during last 28 days"
+  },
+  "links": {
+    "importHttpHeaders": "Headers"
   }
 }
