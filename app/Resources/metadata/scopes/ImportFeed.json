@@ -17,7 +17,8 @@
   "hasAccount": true,
   "isActiveUnavailable": true,
   "duplicatableRelations": [
-    "configuratorItems"
+    "configuratorItems",
+    "importHttpHeaders"
   ],
   "enabledCopyConfigurations": true,
   "disabledFieldsForCopyConfigurations": [

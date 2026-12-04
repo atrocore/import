@@ -41,7 +41,16 @@
     "skipMissingSourceFields": "Omitir campos fuente ausentes",
     "fieldDelimiterForRelation": "Delimitador de campo para la relación",
     "executeAs": "Ejecutar como",
-    "feedPayload": "Carga útil"
+    "feedPayload": "Carga útil",
+    "mergeResponses": "Fusionar respuestas",
+    "httpOffset": "Desplazamiento de solicitud",
+    "httpLimit": "Límite de solicitud",
+    "httpTotal": "Total de registros solicitados",
+    "httpUrl": "URL",
+    "httpMethod": "Método",
+    "httpBody": "Cuerpo de la solicitud",
+    "importHttpHeaders": "Cabeceras",
+    "httpConnectionName": "Nombre de la conexión"
   },
   "labels": {
     "wrongTypeForCreatingFromExportFeed": "Ahora sólo está disponible para el tipo de alimentación de exportación \"Archivo\".",
@@ -77,10 +86,16 @@
     "Running": "Correr",
     "Failed": "Fallida",
     "Canceled": "Canceled",
-    "createImportJobs": "Crear trabajos de importación para %s"
+    "createImportJobs": "Crear trabajos de importación para %s",
+    "http": "Solicitud HTTP",
+    "execute": "Ejecute",
+    "generateURL": "Generar URL",
+    "generateSourceFields": "Generar campos fuente"
   },
   "messages": {
-    "importNow": "¿Está seguro de que desea importar datos de la fuente seleccionada?"
+    "importNow": "¿Está seguro de que desea importar datos de la fuente seleccionada?",
+    "confirmUrlGeneration": "¿Está seguro de que quiere generar URL?",
+    "confirmSourceFieldsGeneration": "¿Está seguro de que desea generar campos fuente?"
   },
   "exceptions": {
     "noEntityIdentifier": "Por favor, elija la columna Identificador para el configurador.",
@@ -125,7 +140,8 @@
     "listSeparatorNotAllowed": "No se permite el uso del separador de valores de lista en el valor del campo '%s'.",
     "noSuchType": "El tipo '%s' no existe.",
     "cannotDetermineRecordToDelete": "No se puede determinar qué registro eliminar porque se encontró más de un registro coincidente. Compruebe la configuración de la alimentación de importación o elimine los registros duplicados del sistema.",
-    "noRecordsFoundForWithFilter": "No se encontraron registros en la entidad '%s' con: %s y el filtro para el campo '%s'."
+    "noRecordsFoundForWithFilter": "No se encontraron registros en la entidad '%s' con: %s y el filtro para el campo '%s'.",
+    "urlOrBodyCannotBeFormed": "No se puede formar la URL o el cuerpo de la solicitud, por favor, compruebe sus parámetros para los registros Offset, Límite y Total."
   },
   "options": {
     "repeatProcessing": {
@@ -141,7 +157,8 @@
       "configurator": "Configurador"
     },
     "type": {
-      "simple": "Archivo"
+      "simple": "Archivo",
+      "http": "Solicitud HTTP"
     }
   },
   "tooltips": {
@@ -153,11 +170,15 @@
     "emptyValue": "El valor se interpretará como un valor \"vacío\".",
     "skipValue": "Se interpretará como valor a omitir.",
     "skipMissingSourceFields": "Si está activado, los campos asignados a campos fuente que faltan en el archivo de importación no se modifican. De lo contrario, la importación falla. Los campos fuente ausentes utilizados como identificadores siempre provocan un error.",
-    "executeAs": "Especifique qué usuario debe utilizar el sistema para la importación."
+    "executeAs": "Especifique qué usuario debe utilizar el sistema para la importación.",
+    "mergeResponses": "Una vez descargadas, todas las respuestas se fusionan antes de iniciar el procesamiento. El procesamiento se realiza en un único trabajo de importación."
   },
   "boolFilters": {
     "onlyImportFailed24Hours": "Sólo Importar Feeds que fallaron durante las últimas 24 horas",
     "onlyImportFailed7Days": "Sólo Importar Feeds que fallaron durante los últimos 7 días",
     "onlyImportFailed28Days": "Sólo Importar Feeds que fallaron durante los últimos 28 días"
+  },
+  "links": {
+    "importHttpHeaders": "Cabeceras"
   }
 }

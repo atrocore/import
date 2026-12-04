@@ -41,7 +41,16 @@
     "skipMissingSourceFields": "Salta i campi sorgente mancanti",
     "fieldDelimiterForRelation": "Delimitatore di campo per la relazione",
     "executeAs": "Esegui come",
-    "feedPayload": "Carico utile"
+    "feedPayload": "Carico utile",
+    "mergeResponses": "Unire le risposte",
+    "httpOffset": "Richiesta di offset",
+    "httpLimit": "Limite di richiesta",
+    "httpTotal": "Totale record di richiesta",
+    "httpUrl": "URL",
+    "httpMethod": "Metodo",
+    "httpBody": "Corpo della richiesta",
+    "importHttpHeaders": "Intestazioni",
+    "httpConnectionName": "Nome della connessione"
   },
   "labels": {
     "wrongTypeForCreatingFromExportFeed": "Ora è disponibile solo per il tipo di Feed di esportazione 'File'.",
@@ -77,10 +86,16 @@
     "Running": "In esecuzione",
     "Failed": "Fallito",
     "Canceled": "Annullato",
-    "createImportJobs": "Crea lavori di importazione per %s"
+    "createImportJobs": "Crea lavori di importazione per %s",
+    "http": "Richiesta HTTP",
+    "execute": "Eseguire",
+    "generateURL": "Genera URL",
+    "generateSourceFields": "Genera campi sorgente"
   },
   "messages": {
-    "importNow": "È sicuro di voler importare i dati dalla fonte selezionata?"
+    "importNow": "È sicuro di voler importare i dati dalla fonte selezionata?",
+    "confirmUrlGeneration": "È sicuro di voler generare un URL?",
+    "confirmSourceFieldsGeneration": "È sicuro di voler generare dei campi sorgente?"
   },
   "exceptions": {
     "noEntityIdentifier": "Scelga la colonna Identificatore per il configuratore.",
@@ -125,7 +140,8 @@
     "listSeparatorNotAllowed": "L'utilizzo del separatore di valori di lista nel valore del campo '%s' non è consentito.",
     "noSuchType": "Il tipo '%s' non esiste.",
     "cannotDetermineRecordToDelete": "Non è possibile determinare quale record eliminare perché è stato trovato più di un record corrispondente. Controllare la configurazione del feed di importazione o rimuovere i record duplicati nel sistema.",
-    "noRecordsFoundForWithFilter": "Nessun record trovato nell'entità '%s' con: %s e filtro per il campo '%s'."
+    "noRecordsFoundForWithFilter": "Nessun record trovato nell'entità '%s' con: %s e filtro per il campo '%s'.",
+    "urlOrBodyCannotBeFormed": "L'URL o il corpo della richiesta non possono essere formati, controlli i parametri per i record Offset, Limite e Totale."
   },
   "options": {
     "repeatProcessing": {
@@ -141,7 +157,8 @@
       "configurator": "Configuratore"
     },
     "type": {
-      "simple": "File"
+      "simple": "File",
+      "http": "Richiesta HTTP"
     }
   },
   "tooltips": {
@@ -153,11 +170,15 @@
     "emptyValue": "Il valore sarà interpretato come valore \"vuoto\".",
     "skipValue": "Sarà interpretato come valore da saltare.",
     "skipMissingSourceFields": "Se attivato, i campi associati a campi sorgente mancanti nel file di importazione restano invariati. Altrimenti, l'importazione non riesce. I campi sorgente mancanti utilizzati come identificatori causano sempre un errore.",
-    "executeAs": "Specificare quale utente il sistema deve utilizzare per l'importazione."
+    "executeAs": "Specificare quale utente il sistema deve utilizzare per l'importazione.",
+    "mergeResponses": "Una volta scaricate, tutte le risposte vengono unite prima di iniziare l'elaborazione. L'elaborazione viene eseguita in un unico lavoro di importazione."
   },
   "boolFilters": {
     "onlyImportFailed24Hours": "Importa solo i feed falliti nelle ultime 24 ore.",
     "onlyImportFailed7Days": "Importa solo i feed falliti negli ultimi 7 giorni.",
     "onlyImportFailed28Days": "Importa solo i feed falliti negli ultimi 28 giorni."
+  },
+  "links": {
+    "importHttpHeaders": "Intestazioni"
   }
 }

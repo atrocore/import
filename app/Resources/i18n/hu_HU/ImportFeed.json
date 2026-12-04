@@ -41,7 +41,16 @@
     "skipMissingSourceFields": "Hiányzó forrásmezők kihagyása",
     "fieldDelimiterForRelation": "Kapcsolat mezőelválasztója",
     "executeAs": "Végrehajtás mint",
-    "feedPayload": "Adattartalom"
+    "feedPayload": "Adattartalom",
+    "mergeResponses": "Válaszok egyesítése",
+    "httpOffset": "Kéréseltolás",
+    "httpLimit": "Kéréskorlát",
+    "httpTotal": "Összes kérési rekord",
+    "httpUrl": "URL",
+    "httpMethod": "Módszer",
+    "httpBody": "Kérés törzse",
+    "importHttpHeaders": "Fejlécek",
+    "httpConnectionName": "Kapcsolat neve"
   },
   "labels": {
     "wrongTypeForCreatingFromExportFeed": "Mostantól csak a „Fájl” exportadatfolyam-típushoz érhető el.",
@@ -77,10 +86,16 @@
     "Running": "Fut",
     "Failed": "Sikertelen",
     "Canceled": "Megszakítva",
-    "createImportJobs": "Importálási feladatok létrehozása: %s"
+    "createImportJobs": "Importálási feladatok létrehozása: %s",
+    "http": "HTTP-kérés",
+    "execute": "Végrehajtás",
+    "generateURL": "URL generálása",
+    "generateSourceFields": "Forrásmezők generálása"
   },
   "messages": {
-    "importNow": "Biztosan importálja az adatokat a kiválasztott forrásból?"
+    "importNow": "Biztosan importálja az adatokat a kiválasztott forrásból?",
+    "confirmUrlGeneration": "Biztosan létrehozza az URL-t?",
+    "confirmSourceFieldsGeneration": "Biztosan létrehozza a forrásmezőket?"
   },
   "exceptions": {
     "noEntityIdentifier": "Válassza ki az azonosító oszlopot a konfigurátorhoz.",
@@ -125,7 +140,8 @@
     "missingSourceFields": "Az importforrásban beállított forrásmező(k) (%s) hiányoznak az importfájlból.",
     "noEntityFound": "A(z) „%s” kapcsolódó entitáshoz nem található adatrekord.",
     "listSeparatorNotAllowed": "A listaérték-elválasztó használata nem engedélyezett a(z) „%s” mező értékében.",
-    "noSuchType": "A(z) „%s” típus nem létezik."
+    "noSuchType": "A(z) „%s” típus nem létezik.",
+    "urlOrBodyCannotBeFormed": "Az URL vagy a kérés törzse nem állítható elő. Ellenőrizze az Eltolás, a Korlát és az Összes rekord paramétereket."
   },
   "options": {
     "repeatProcessing": {
@@ -141,7 +157,8 @@
       "configurator": "Konfigurátor"
     },
     "type": {
-      "simple": "Fájl"
+      "simple": "Fájl",
+      "http": "HTTP-kérés"
     }
   },
   "tooltips": {
@@ -153,11 +170,15 @@
     "emptyValue": "Az érték „üres” értékként lesz értelmezve.",
     "skipValue": "A rendszer az értéket kihagyandóként értelmezi.",
     "skipMissingSourceFields": "Ha engedélyezve van, az importfájlból hiányzó forrásmezőkhöz rendelt mezők változatlanok maradnak. Ellenkező esetben az importálás meghiúsul. A hiányzó azonosító-forrásmezők mindig hibát okoznak.",
-    "executeAs": "Adja meg, melyik felhasználót használja a rendszer az importáláshoz."
+    "executeAs": "Adja meg, melyik felhasználót használja a rendszer az importáláshoz.",
+    "mergeResponses": "A letöltés után a feldolgozás megkezdése előtt a rendszer egyesíti az összes választ. A feldolgozás egyetlen importálási feladatban történik."
   },
   "boolFilters": {
     "onlyImportFailed24Hours": "Csak az elmúlt 24 órában meghiúsult importfeedek",
     "onlyImportFailed7Days": "Csak az elmúlt 7 napban meghiúsult importfeedek",
     "onlyImportFailed28Days": "Csak az elmúlt 28 napban meghiúsult importfeedek"
+  },
+  "links": {
+    "importHttpHeaders": "Fejlécek"
   }
 }

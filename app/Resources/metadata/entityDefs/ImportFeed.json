@@ -680,6 +680,13 @@
           ]
         }
       }
+    },
+    "importHttpHeaders": {
+      "type": "linkMultiple",
+      "layoutDetailDisabled": true,
+      "layoutMassUpdateDisabled": true,
+      "noLoad": true,
+      "importDisabled": true
     }
   },
   "links": {
@@ -725,6 +732,11 @@
       "type": "hasMany",
       "foreign": "importFeed",
       "entity": "File"
+    },
+    "importHttpHeaders": {
+      "type": "hasMany",
+      "foreign": "importFeed",
+      "entity": "ImportHttpHeader"
     }
   },
   "collection": {

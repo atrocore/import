@@ -6,7 +6,9 @@
     "ImportJob": "Provedení importu",
     "ActionTypeImport": "Akce: Importovat krmivo",
     "ActionTypeReImportFailedJob": "Akce: Znovu importovat neúspěšnou úlohu",
-    "ImportFeedTypeSimple": "Importní feed: Soubor"
+    "ImportFeedTypeSimple": "Importní feed: Soubor",
+    "ImportHttpHeader": "Importovat hlavičku krmiva",
+    "ImportFeedTypeHttp": "Importní kanál: požadavek HTTP"
   },
   "scopeNamesPlural": {
     "ImportConfiguratorItem": "Konfigurátor",
@@ -15,7 +17,9 @@
     "ImportJobLog": "Importovat protokoly",
     "ActionTypeImport": "Akce: Importovat krmivo",
     "ActionTypeReImportFailedJob": "Akce: Znovu importovat neúspěšnou úlohu",
-    "ImportFeedTypeSimple": "Importní kanál: soubor"
+    "ImportFeedTypeSimple": "Importní kanál: soubor",
+    "ImportHttpHeader": "Import záhlaví krmiva",
+    "ImportFeedTypeHttp": "Importní feed: požadavek HTTP"
   },
   "fields": {
     "filterCreateImportJob": "Vytvořil Import Execution",
@@ -34,6 +38,7 @@
   "subtypeDescriptions": {
     "ImportFeedTypeSimple": "Importuje data z nahraného souboru CSV, Excel, JSON nebo XML.",
     "ActionTypeImport": "Spustí importní feed, případně s nahraným souborem.",
-    "ActionTypeReImportFailedJob": "Znovu spustí neúspěšnou úlohu importu."
+    "ActionTypeReImportFailedJob": "Znovu spustí neúspěšnou úlohu importu.",
+    "ImportFeedTypeHttp": "Importuje data z odpovědí API a v případě potřeby je vyžádá po jednotlivých stránkách."
   }
 }

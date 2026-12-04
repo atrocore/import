@@ -9,6 +9,9 @@
   "conflict": {
     "atrocore/pim": "<1.15.23"
   },
+  "replace": {
+    "atrocore/import-http": "self.version"
+  },
   "autoload": {
     "psr-4": {
       "Import\\": "app/"

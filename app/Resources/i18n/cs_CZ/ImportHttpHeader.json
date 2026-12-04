@@ -1,0 +1,10 @@
+{
+  "fields": {
+    "name": "Klíč",
+    "value": "Hodnota",
+    "importFeed": "Importovat krmivo"
+  },
+  "links": {
+    "importFeed": "Importovat krmivo"
+  }
+}

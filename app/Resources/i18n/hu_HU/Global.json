@@ -12,7 +12,9 @@
     "ImportJobLog": "Importnapló",
     "ActionTypeImport": "Művelet: importfeed",
     "ActionTypeReImportFailedJob": "Művelet: sikertelen feladat újraimportálása",
-    "ImportFeedTypeSimple": "Importfeed: fájl"
+    "ImportFeedTypeSimple": "Importfeed: fájl",
+    "ImportHttpHeader": "Importálási adatfolyam fejléce",
+    "ImportFeedTypeHttp": "Importálási adatfolyam: HTTP-kérés"
   },
   "scopeNamesPlural": {
     "ImportConfiguratorItem": "Konfigurátor",
@@ -21,7 +23,9 @@
     "ImportJobLog": "Importnaplók",
     "ActionTypeImport": "Művelet: adatfolyam importálása",
     "ActionTypeReImportFailedJob": "Művelet: sikertelen feladat újraimportálása",
-    "ImportFeedTypeSimple": "Importálási adatfolyam: fájl"
+    "ImportFeedTypeSimple": "Importálási adatfolyam: fájl",
+    "ImportHttpHeader": "Importálási adatfolyam fejlécei",
+    "ImportFeedTypeHttp": "Import adatfolyam: HTTP-kérés"
   },
   "labels": {
     "importErrorDuring24Hours": "Importfeedek/-futtatások hibái az elmúlt 24 órában",
@@ -34,6 +38,7 @@
   "subtypeDescriptions": {
     "ActionTypeImport": "Import-adatfolyamot futtat, opcionálisan feltöltött fájllal.",
     "ActionTypeReImportFailedJob": "Újra futtat egy sikertelen importfeladatot.",
-    "ImportFeedTypeSimple": "Adatokat importál egy feltöltött CSV-, Excel-, JSON- vagy XML-fájlból."
+    "ImportFeedTypeSimple": "Adatokat importál egy feltöltött CSV-, Excel-, JSON- vagy XML-fájlból.",
+    "ImportFeedTypeHttp": "API-válaszokból importál adatokat, szükség esetén oldalanként lekérve azokat."
   }
 }

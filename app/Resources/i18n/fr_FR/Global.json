@@ -17,7 +17,9 @@
     "ImportJobLog": "Journal d'import",
     "ActionTypeImport": "Action: Importation de flux",
     "ActionTypeReImportFailedJob": "Action: Réimporter la tâche échouée",
-    "ImportFeedTypeSimple": "Flux d’import : Fichier"
+    "ImportFeedTypeSimple": "Flux d’import : Fichier",
+    "ImportHttpHeader": "Entête du flux d'import",
+    "ImportFeedTypeHttp": "Flux d'import : requête HTTP"
   },
   "scopeNamesPlural": {
     "ImportConfiguratorItem": "Configurateur",
@@ -26,7 +28,9 @@
     "ImportJobLog": "Jounaux d'imports",
     "ActionTypeImport": "Action: Importation de flux",
     "ActionTypeReImportFailedJob": "Action: Réimporter la tâche échouée",
-    "ImportFeedTypeSimple": "Flux d’importation : fichier"
+    "ImportFeedTypeSimple": "Flux d’importation : fichier",
+    "ImportHttpHeader": "Entêtes du flux d'import",
+    "ImportFeedTypeHttp": "Flux d’import : requête HTTP"
   },
   "dashlets": {
     "DataSyncErrorsImport": "Erreurs de synchronisation des données pour l'importation"
@@ -37,6 +41,7 @@
   "subtypeDescriptions": {
     "ActionTypeImport": "Exécute un flux d'import, éventuellement avec un fichier téléversé.",
     "ActionTypeReImportFailedJob": "Relance une tâche d'import échouée.",
-    "ImportFeedTypeSimple": "Importe des données depuis un fichier CSV, Excel, JSON ou XML téléversé."
+    "ImportFeedTypeSimple": "Importe des données depuis un fichier CSV, Excel, JSON ou XML téléversé.",
+    "ImportFeedTypeHttp": "Importe des données à partir des réponses d'une API, en les demandant page par page si nécessaire."
   }
 }
