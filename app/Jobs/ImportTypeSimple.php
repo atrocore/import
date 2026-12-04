@@ -334,10 +334,8 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
 
                 $action = $data['action'];
 
-                if (!$this->getEntityManager()->getPDO()->inTransaction()) {
-                    $this->getEntityManager()->getPDO()->beginTransaction();
-                }
-
+                $connection = $this->getEntityManager()->getDbal();
+                $connection->beginTransaction();
                 try {
                     $input                      = new \stdClass();
                     $input->_importJobData      = $data;
@@ -416,13 +414,9 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
                         }
                     }
 
-                    if ($this->getEntityManager()->getPDO()->inTransaction()) {
-                        $this->getEntityManager()->getPDO()->commit();
-                    }
+                    $connection->commit();
                 } catch (\Throwable $e) {
-                    if ($this->getEntityManager()->getPDO()->inTransaction()) {
-                        $this->getEntityManager()->getPDO()->rollBack();
-                    }
+                    $connection->rollBack();
 
                     $message = empty($e->getMessage()) ? $this->getCodeMessage($e->getCode()) : $e->getMessage();
 
