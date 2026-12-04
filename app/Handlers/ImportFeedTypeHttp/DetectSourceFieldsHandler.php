@@ -89,6 +89,6 @@ class DetectSourceFieldsHandler extends AbstractHandler
             throw new NotFound();
         }
 
-        return new JsonResponse($this->getRecordService('ImportHttp')->generateSourceFields($importFeed));
+        return new JsonResponse($this->getRecordService('ImportFeedTypeHttp')->generateSourceFields($importFeed));
     }
 }

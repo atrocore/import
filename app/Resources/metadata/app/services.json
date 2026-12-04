@@ -1,5 +1,4 @@
 {
   "ActionTypeImport": "\\Atro\\Services\\ActionSubtype",
-  "ActionTypeReImportFailedJob": "\\Atro\\Services\\ActionSubtype",
-  "ImportHttp": "\\Import\\Services\\ImportHttp"
+  "ActionTypeReImportFailedJob": "\\Atro\\Services\\ActionSubtype"
 }

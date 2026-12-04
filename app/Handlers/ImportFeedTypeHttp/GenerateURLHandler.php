@@ -78,7 +78,7 @@ class GenerateURLHandler extends AbstractHandler
             throw new NotFound();
         }
 
-        $url = $this->getRecordService('ImportHttp')->generateURL($importFeed);
+        $url = $this->getRecordService('ImportFeedTypeHttp')->generateURL($importFeed);
 
         return new JsonResponse(['url' => $url]);
     }

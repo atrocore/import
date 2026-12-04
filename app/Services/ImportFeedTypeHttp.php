@@ -14,12 +14,12 @@ declare(strict_types=1);
 namespace Import\Services;
 
 use Atro\Core\Exceptions\Forbidden;
-use Atro\Core\Services\AbstractService;
+use Atro\Core\Templates\Services\Subtype;
 use Espo\ORM\Entity;
 use Import\Services\ImportFeed as ImportFeedService;
 use Import\Jobs\ImportTypeHttpJobCreator;
 
-class ImportHttp extends AbstractService
+class ImportFeedTypeHttp extends Subtype
 {
     public function generateSourceFields(Entity $importFeed): array
     {
