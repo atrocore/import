@@ -14,23 +14,17 @@ declare(strict_types=1);
 namespace Import\Services;
 
 use Atro\Core\Exceptions\Forbidden;
-use Atro\Core\Exceptions\NotFound;
 use Atro\Core\Services\AbstractService;
+use Espo\ORM\Entity;
 use Import\Services\ImportFeed as ImportFeedService;
 use Import\Jobs\ImportTypeHttpJobCreator;
 
 class ImportHttp extends AbstractService
 {
-    public function generateSourceFields(string $importFeedId): array
+    public function generateSourceFields(Entity $importFeed): array
     {
-        if (!$this->container->get('acl')->check('ImportFeed', 'edit')) {
+        if (!$this->container->get('acl')->check($importFeed, 'edit')) {
             throw new Forbidden();
-        }
-
-        $importFeed = $this->getImportFeedService()->getEntity($importFeedId);
-
-        if (empty($importFeed)) {
-            throw new NotFound();
         }
 
         $httpUrl = $this->container->get('twig')
@@ -61,15 +55,10 @@ class ImportHttp extends AbstractService
         ];
     }
 
-    public function generateURL(string $importFeedId): string
+    public function generateURL(Entity $importFeed): string
     {
-        if (!$this->container->get('acl')->check('ImportFeed', 'edit')) {
+        if (!$this->container->get('acl')->check($importFeed, 'edit')) {
             throw new Forbidden();
-        }
-
-        $importFeed = $this->getImportFeedService()->getEntity($importFeedId);
-        if (empty($importFeed)) {
-            throw new NotFound();
         }
 
         $connectionType = $this->container->get(ImportTypeHttpJobCreator::class)

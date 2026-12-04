@@ -45,7 +45,6 @@
     },
     "importHttpHeaders": {
       "select": false,
-      "view": "import:views/import-feed/record/panels/headers",
       "actions": {
         "unlinkRelated": {
           "disabled": true

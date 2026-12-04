@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Import\Handlers\ImportFeedTypeHttp;
 
+use Atro\Core\Exceptions\NotFound;
 use Atro\Core\Http\Response\JsonResponse;
 use Atro\Core\Routing\Route;
 use Atro\Handlers\AbstractHandler;
@@ -49,7 +50,8 @@ use Psr\Http\Server\RequestHandlerInterface;
                         'type'       => 'object',
                         'properties' => [
                             'url' => [
-                                'type' => 'string',
+                                'type'        => 'string',
+                                'description' => 'Endpoint URL of the connection for the entity of the import feed.',
                             ],
                         ],
                     ],
@@ -71,9 +73,12 @@ class GenerateURLHandler extends AbstractHandler
 {
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $id = $request->getAttribute('id');
+        $importFeed = $this->getEntityManager()->getEntity('ImportFeed', $request->getAttribute('id'));
+        if (empty($importFeed)) {
+            throw new NotFound();
+        }
 
-        $url = $this->getRecordService('ImportHttp')->generateURL($id);
+        $url = $this->getRecordService('ImportHttp')->generateURL($importFeed);
 
         return new JsonResponse(['url' => $url]);
     }

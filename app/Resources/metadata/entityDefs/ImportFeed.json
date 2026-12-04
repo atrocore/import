@@ -686,7 +686,18 @@
       "layoutDetailDisabled": true,
       "layoutMassUpdateDisabled": true,
       "noLoad": true,
-      "importDisabled": true
+      "importDisabled": true,
+      "conditionalProperties": {
+        "visible": {
+          "conditionGroup": [
+            {
+              "type": "equals",
+              "attribute": "type",
+              "value": "http"
+            }
+          ]
+        }
+      }
     }
   },
   "links": {

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Import\Handlers\ImportFeedTypeHttp;
 
+use Atro\Core\Exceptions\NotFound;
 use Atro\Core\Http\Response\JsonResponse;
 use Atro\Core\Routing\Route;
 use Atro\Handlers\AbstractHandler;
@@ -49,14 +50,17 @@ use Psr\Http\Server\RequestHandlerInterface;
                         'type'       => 'object',
                         'properties' => [
                             'fileId'       => [
-                                'type' => 'string',
+                                'type'        => 'string',
+                                'description' => 'ID of the file created from the HTTP response.',
                             ],
                             'fileName'     => [
-                                'type' => 'string',
+                                'type'        => 'string',
+                                'description' => 'Name of the file created from the HTTP response.',
                             ],
                             'sourceFields' => [
-                                'type'  => 'array',
-                                'items' => [
+                                'type'        => 'array',
+                                'description' => 'Names of the source fields detected in the HTTP response.',
+                                'items'       => [
                                     'type' => 'string',
                                 ],
                             ],
@@ -80,8 +84,11 @@ class DetectSourceFieldsHandler extends AbstractHandler
 {
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $id = $request->getAttribute('id');
+        $importFeed = $this->getEntityManager()->getEntity('ImportFeed', $request->getAttribute('id'));
+        if (empty($importFeed)) {
+            throw new NotFound();
+        }
 
-        return new JsonResponse($this->getRecordService('ImportHttp')->generateSourceFields($id));
+        return new JsonResponse($this->getRecordService('ImportHttp')->generateSourceFields($importFeed));
     }
 }
