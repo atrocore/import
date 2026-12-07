@@ -18,6 +18,7 @@ use Atro\Core\Exceptions\BadRequest;
 use Atro\Entities\File;
 use Import\Core\ExcelRowReadFilter;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory as SpreadsheetFactory;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 
@@ -74,7 +75,9 @@ class Excel extends Csv
             $cellIterator = $row->getCellIterator();
             $cellIterator->setIterateOnlyExistingCells(false);
             foreach ($cellIterator as $cell) {
-                $dataRow[] = $cell->getValue();
+                $dataRow[] = $cell->getDataType() === DataType::TYPE_FORMULA
+                    ? ($cell->getOldCalculatedValue() ?? $cell->getValue())
+                    : $cell->getValue();
             }
 
             if (array_filter($dataRow, fn($v) => $v !== null)) {
