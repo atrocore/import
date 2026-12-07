@@ -43,6 +43,7 @@
     "subtypeFieldCannotBeIdentifier": "A subtype field cannot be an identifier."
   },
   "tooltips": {
+    "entityIdentifier": "The records are found by the value of the identifier fields. If the import type is \"Create\" and no identifier is selected, a new record is created for every row of the file without checking whether such a record already exists. Every other import type requires an identifier.",
     "column": "This(these) field value(s) will be used to search if related data record already exists.",
     "importBy": "Choose related entity field(s) in your system, which should be used to search in based on the data provided in the select field \"Source Field(s)\". If only one data field is provided the \"Field Delimiter for Relation\" may apply. In other cases the amount of provided data fields and \"Related entity field(s)\" should be the same.",
     "createIfNotExist": "New data record for related entity will be created, if nothing is found based on provided data.",

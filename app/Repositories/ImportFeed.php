@@ -110,7 +110,7 @@ class ImportFeed extends Base
             throw new BadRequest($this->getLanguage()->translate("skipNoneSameNull", "exceptions", "ImportFeed"));
         }
 
-        if ($checkEntityIdentifier) {
+        if ($checkEntityIdentifier && $entity->get('fileDataAction') !== 'create') {
             $idItem = $this->getEntityManager()->getRepository('ImportConfiguratorItem')
                 ->where([
                     'entityIdentifier' => true,
