@@ -680,6 +680,24 @@
           ]
         }
       }
+    },
+    "importHttpHeaders": {
+      "type": "linkMultiple",
+      "layoutDetailDisabled": true,
+      "layoutMassUpdateDisabled": true,
+      "noLoad": true,
+      "importDisabled": true,
+      "conditionalProperties": {
+        "visible": {
+          "conditionGroup": [
+            {
+              "type": "equals",
+              "attribute": "type",
+              "value": "http"
+            }
+          ]
+        }
+      }
     }
   },
   "links": {
@@ -725,6 +743,11 @@
       "type": "hasMany",
       "foreign": "importFeed",
       "entity": "File"
+    },
+    "importHttpHeaders": {
+      "type": "hasMany",
+      "foreign": "importFeed",
+      "entity": "ImportHttpHeader"
     }
   },
   "collection": {

@@ -12,7 +12,9 @@
     "ImportJobLog": "Import Log",
     "ActionTypeImport": "Action: Import Feed",
     "ActionTypeReImportFailedJob": "Action: Re-import failed job",
-    "ImportFeedTypeSimple": "Import Feed: File"
+    "ImportFeedTypeSimple": "Import Feed: File",
+    "ImportHttpHeader": "Import Feed Header",
+    "ImportFeedTypeHttp": "Import Feed: HTTP Request"
   },
   "scopeNamesPlural": {
     "ImportConfiguratorItem": "Configurator",
@@ -21,7 +23,9 @@
     "ImportJobLog": "Import Logs",
     "ActionTypeImport": "Action: Import Feed",
     "ActionTypeReImportFailedJob": "Action: Re-import failed job",
-    "ImportFeedTypeSimple": "Import Feed: File"
+    "ImportFeedTypeSimple": "Import Feed: File",
+    "ImportHttpHeader": "Import Feed Headers",
+    "ImportFeedTypeHttp": "Import Feed: HTTP Request"
   },
   "labels": {
     "importErrorDuring24Hours": "Import Feeds/Executions Error during 24 Hours",
@@ -37,6 +41,7 @@
   "subtypeDescriptions": {
     "ActionTypeImport": "Runs an import feed, optionally with an uploaded file.",
     "ActionTypeReImportFailedJob": "Runs a failed import job again.",
-    "ImportFeedTypeSimple": "Imports data from an uploaded CSV, Excel, JSON or XML file."
+    "ImportFeedTypeSimple": "Imports data from an uploaded CSV, Excel, JSON or XML file.",
+    "ImportFeedTypeHttp": "Imports data from API responses, requesting it page by page if needed."
   }
 }

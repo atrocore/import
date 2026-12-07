@@ -42,6 +42,17 @@
       "rowActionsView": "import:views/import-feed/record/row-actions/import-jobs",
       "view": "import:views/import-feed/record/panels/import-jobs",
       "sortBy": "number"
+    },
+    "importHttpHeaders": {
+      "select": false,
+      "actions": {
+        "unlinkRelated": {
+          "disabled": true
+        },
+        "quickView": {
+          "disabled": true
+        }
+      }
     }
   }
 }

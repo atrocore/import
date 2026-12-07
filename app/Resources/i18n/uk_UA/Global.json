@@ -11,7 +11,8 @@
     "ImportJob": "Виконання імпорту",
     "ImportJobLog": "Журнал імпорту",
     "ActionTypeImport": "Дія: Імпортний фід",
-    "ActionTypeReImportFailedJob": "Дія: Повторити невдалий імпорт"
+    "ActionTypeReImportFailedJob": "Дія: Повторити невдалий імпорт",
+    "ImportHttpHeader": "Заголовок імпортного фіда"
   },
   "scopeNamesPlural": {
     "ImportFeed": "Імпортні фіди",
@@ -19,7 +20,8 @@
     "ImportJob": "Виконання імпорту",
     "ImportJobLog": "Імпорт журналів",
     "ActionTypeImport": "Дія: Імпортний фід",
-    "ActionTypeReImportFailedJob": "Дія: Повторити невдалий імпорт"
+    "ActionTypeReImportFailedJob": "Дія: Повторити невдалий імпорт",
+    "ImportHttpHeader": "Заголовки імпортного фіда"
   },
   "labels": {
     "importErrorDuring24Hours": "Помилка імпорту каналів/виконань протягом 24 годин",
@@ -35,6 +37,7 @@
   "subtypeDescriptions": {
     "ActionTypeImport": "Запускає фід імпорту, за потреби із завантаженим файлом.",
     "ActionTypeReImportFailedJob": "Повторно запускає невдале завдання імпорту.",
-    "ImportFeedTypeSimple": "Імпортує дані із завантаженого файлу CSV, Excel, JSON або XML."
+    "ImportFeedTypeSimple": "Імпортує дані із завантаженого файлу CSV, Excel, JSON або XML.",
+    "ImportFeedTypeHttp": "Імпортує дані з відповідей API, за потреби запитуючи їх посторінково."
   }
 }

@@ -41,7 +41,16 @@
     "executeAs": "Wykonać jako",
     "feedPayload": "Dane wejściowe",
     "files": "Pliki",
-    "folder": "Folder"
+    "folder": "Folder",
+    "mergeResponses": "Łączenie odpowiedzi",
+    "httpOffset": "Przesunięcie żądania",
+    "httpLimit": "Limit żądań",
+    "httpTotal": "Całkowita liczba rekordów żądań",
+    "httpUrl": "URL AtroCore",
+    "httpMethod": "Metoda",
+    "httpBody": "Treść wniosku",
+    "importHttpHeaders": "Nagłówki",
+    "httpConnectionName": "Nazwa połączenia"
   },
   "labels": {
     "parseFile": "Analiza pliku: {{fileName}}",
@@ -77,10 +86,16 @@
     "excelFormatWarning": "Plik Excel jest ładowany do pamięci i przetwarzany w całości. Importowanie złożonych plików zależy od zasobów Państwa serwera. Dlatego w przypadku dużych plików zalecamy korzystanie z CSV, ponieważ są one przetwarzane wiersz po wierszu.",
     "wrongTypeForCreatingFromExportFeed": "Jest on teraz dostępny tylko dla typu eksportu pliku.",
     "Data Processing": "Przetwarzanie danych",
-    "Data Sourcing": "Pozyskiwanie danych"
+    "Data Sourcing": "Pozyskiwanie danych",
+    "http": "Żądanie HTTP",
+    "execute": "Wykonaj",
+    "generateURL": "Generowanie adresu URL",
+    "generateSourceFields": "Generowanie pól źródłowych"
   },
   "messages": {
-    "importNow": "Czy na pewno chcesz zaimportować dane z wybranego źródła?"
+    "importNow": "Czy na pewno chcesz zaimportować dane z wybranego źródła?",
+    "confirmUrlGeneration": "Czy na pewno chce Pan wygenerować adres URL?",
+    "confirmSourceFieldsGeneration": "Czy na pewno chcą Państwo wygenerować pola źródłowe?"
   },
   "exceptions": {
     "fileIdIsEmpty": "Musisz ustawić plik w kanałach, aby go uruchomić",
@@ -125,7 +140,8 @@
     "noEntityIdentifier": "Proszę wybrać kolumnę Identyfikator dla konfiguratora.",
     "noSuchType": "Typ '%s' nie istnieje.",
     "cannotDetermineRecordToDelete": "Nie można określić, który rekord należy usunąć, ponieważ znaleziono więcej niż jeden pasujący rekord. Sprawdź konfigurację kanału importu lub usuń zduplikowane rekordy w systemie.",
-    "noRecordsFoundForWithFilter": "Nie znaleziono rekordów w encji '%s' z: %s i filtrem dla pola '%s'."
+    "noRecordsFoundForWithFilter": "Nie znaleziono rekordów w encji '%s' z: %s i filtrem dla pola '%s'.",
+    "urlOrBodyCannotBeFormed": "Nie można utworzyć adresu URL lub treści żądania, proszę sprawdzić parametry dla rekordów Offset, Limit i Total."
   },
   "options": {
     "repeatProcessing": {
@@ -141,7 +157,8 @@
       "configurator": "Konfigurator"
     },
     "type": {
-      "simple": "Plik"
+      "simple": "Plik",
+      "http": "Żądanie HTTP"
     }
   },
   "tooltips": {
@@ -153,11 +170,15 @@
     "markForNoRelation": "Oznacza relację, która nie powinna być powiązana z daną jednostką.",
     "emptyValue": "Wartość zostanie zinterpretowana jako \"pusta\" wartość.",
     "executeAs": "Określ, którego użytkownika system powinien użyć do importu.",
-    "nullValue": "Wartość zostanie zinterpretowana jako wartość \"NULL\"."
+    "nullValue": "Wartość zostanie zinterpretowana jako wartość \"NULL\".",
+    "mergeResponses": "Po pobraniu wszystkie odpowiedzi są łączone przed rozpoczęciem przetwarzania. Przetwarzanie odbywa się w ramach pojedynczego zadania importu."
   },
   "boolFilters": {
     "onlyImportFailed24Hours": "Tylko kanały importu, które nie powiodły się w ciągu ostatnich 24 godzin",
     "onlyImportFailed7Days": "Tylko kanały importu, które nie powiodły się w ciągu ostatnich 7 dni",
     "onlyImportFailed28Days": "Tylko kanały importu, które nie powiodły się w ciągu ostatnich 28 dni"
+  },
+  "links": {
+    "importHttpHeaders": "Nagłówki"
   }
 }
