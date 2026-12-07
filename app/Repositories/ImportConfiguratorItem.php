@@ -67,6 +67,11 @@ class ImportConfiguratorItem extends Base
 
         $this->checkIfVirtualFieldIsIdentifier($entity, $importFeed);
 
+        // an identifier is used to find the related record, it cannot be created at the same time
+        if (!empty($entity->get('entityIdentifier'))) {
+            $entity->set('createIfNotExist', false);
+        }
+
         $type = $this->getMetadata()->get(['entityDefs', $importFeed->get('entity'), 'fields', $entity->get('name'), 'type'], 'varchar');
         if ($type === 'varchar' && !empty($this->getMetadata()->get(['entityDefs', $importFeed->get('entity'), 'fields', $entity->get('name'), 'combinedField']))) {
             $type = 'valueWithUnit';

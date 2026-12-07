@@ -44,6 +44,10 @@
             {
               "type": "isTrue",
               "attribute": "createIfNotExist"
+            },
+            {
+              "type": "isFalse",
+              "attribute": "entityIdentifier"
             }
           ]
         },
@@ -52,6 +56,10 @@
             {
               "type": "isTrue",
               "attribute": "createIfNotExist"
+            },
+            {
+              "type": "isFalse",
+              "attribute": "entityIdentifier"
             }
           ]
         }
@@ -67,6 +75,10 @@
             {
               "type": "isTrue",
               "attribute": "createIfNotExist"
+            },
+            {
+              "type": "isFalse",
+              "attribute": "entityIdentifier"
             }
           ]
         },
@@ -75,6 +87,10 @@
             {
               "type": "isTrue",
               "attribute": "createIfNotExist"
+            },
+            {
+              "type": "isFalse",
+              "attribute": "entityIdentifier"
             }
           ]
         }
