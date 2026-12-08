@@ -7,7 +7,8 @@
     },
     "entityIdentifier": {
       "type": "bool",
-      "view": "import:views/import-configurator-item/fields/entity-identifier"
+      "view": "import:views/import-configurator-item/fields/entity-identifier",
+      "tooltip": true
     },
     "column": {
       "type": "array",
