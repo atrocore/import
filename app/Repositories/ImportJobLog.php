@@ -81,39 +81,8 @@ class ImportJobLog extends Archive
         return $this->cachedImportJobs[$importJobId];
     }
 
-    public function getEntityIds(string $entityName, string $type, ?array $importJobIds, $limit = 65000): array
-    {
-        $con = $this->hasClickHouse() ? $this->getClickHouseConnection() : $this->getDbal();
-
-        $importJobPart = '';
-
-        if (!empty($importJobIds)) {
-            //clickhouse does not support Connection::PARAM_STR_ARRAY, so quote each value
-            $inList = implode(',', array_map(fn($id) => $con->quote((string)$id), $importJobIds));
-            $importJobPart = " AND ijl.import_job_id IN ($inList)";
-        }
-
-        $result =  $con->createQueryBuilder()
-            ->select('ijl.entity_id')
-            ->from('import_job_log', 'ijl')
-            ->where('ijl.deleted=:false AND ijl.type=:type')
-            ->andWhere("ijl.entity_name=:entityName $importJobPart")
-            ->setMaxResults($limit)
-            ->setParameter('false', false, ParameterType::BOOLEAN)
-            ->setParameter('entityName', $entityName)
-            ->setParameter('type', $type)
-            ->fetchAllAssociative();
-
-        return array_column($result, 'entity_id');
-    }
-
     public function getNotFoundEntityIdsByJobId(string $jobId, string $entityName, int $limit = 0, int $offset = 0): array
     {
-        // cannot perform cross-db subquery
-        if ($this->hasClickHouse()) {
-            return [];
-        }
-
         $qb = $this->getDbal()->createQueryBuilder()
             ->select('t.id')
             ->from($this->getMapper()->toDb($entityName), 't')
@@ -134,10 +103,5 @@ class ImportJobLog extends Archive
 
         return $qb->executeQuery()
             ->fetchFirstColumn();
-    }
-
-    protected function getClickHouseConnection(): Connection
-    {
-        return $this->container->get('clickhouseConnection');
     }
 }

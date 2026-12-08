@@ -78,28 +78,20 @@ class Entity extends AbstractListener
     {
         $alias = $mapper->getQueryConverter()->getMainTableAlias();
 
-        if ($this->getEntityManager()->getRepository('ImportJobLog')->hasClickHouse()) {
-            $entityIds = $this->getEntityManager()->getRepository('ImportJobLog')
-                ->getEntityIds($this->filterData['scope'], $this->filterData['action'], $this->filterData['value']);
-            $qb
-                ->andWhere("$alias.id {$this->filterData['type']} (:entityIds)")
-                ->setParameter("entityIds", $entityIds, Connection::PARAM_STR_ARRAY);
-        } else {
-            $importJobPart = '';
+        $importJobPart = '';
 
-            if (isset($this->filterData['value'])) {
-                $importJobPart = ' AND ijl.import_job_id IN (:importJobIds)';
-                $qb->setParameter('importJobIds', $this->filterData['value'], Connection::PARAM_STR_ARRAY);
-            }
-
-            $qb->andWhere(
-                "$alias.id {$this->filterData['type']} (SELECT ijl.entity_id FROM import_job_log ijl WHERE ijl.deleted=:false AND ijl.type=:filterAction AND ijl.entity_name=:filterScope $importJobPart)"
-            );
-
-            $qb->setParameter('false', false, ParameterType::BOOLEAN);
-            $qb->setParameter('filterAction', $this->filterData['action']);
-            $qb->setParameter('filterScope', $this->filterData['scope']);
+        if (isset($this->filterData['value'])) {
+            $importJobPart = ' AND ijl.import_job_id IN (:importJobIds)';
+            $qb->setParameter('importJobIds', $this->filterData['value'], Connection::PARAM_STR_ARRAY);
         }
+
+        $qb->andWhere(
+            "$alias.id {$this->filterData['type']} (SELECT ijl.entity_id FROM import_job_log ijl WHERE ijl.deleted=:false AND ijl.type=:filterAction AND ijl.entity_name=:filterScope $importJobPart)"
+        );
+
+        $qb->setParameter('false', false, ParameterType::BOOLEAN);
+        $qb->setParameter('filterAction', $this->filterData['action']);
+        $qb->setParameter('filterScope', $this->filterData['scope']);
     }
 
     public function applyFilterByEntityName(QueryBuilder $qb, IEntity $relEntity, array $params, Mapper $mapper): void
