@@ -51,7 +51,6 @@ class ImportFeed extends Base
 
     public function getHeaderRowNumber(): int
     {
-        // headerRowNumber isn't a configurable concept outside CSV/Excel, Converted file must have headers
         if (!in_array($this->get('format'), ['CSV', 'Excel'], true)) {
             return 1;
         }

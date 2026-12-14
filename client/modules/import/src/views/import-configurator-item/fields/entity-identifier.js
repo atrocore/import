@@ -26,7 +26,6 @@ Espo.define('import:views/import-configurator-item/fields/entity-identifier', 'v
 
             const readOnlyTypes = ['file', 'linkMultiple', 'jsonObject'];
 
-            // a record is found by the fields of the supertype only
             if (this.getMetadata().get(`entityDefs.${this.model.get('entity')}.fields.${this.model.get('name')}.subtype`)) {
                 if (!this.isListView() && this.model.get(this.name)) {
                     this.model.set(this.name, false);

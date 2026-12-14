@@ -16,9 +16,6 @@ use Atro\Core\Dashlets\DashletInterface;
 use Atro\Core\Utils\Language;
 use Doctrine\DBAL\Connection;
 
-/**
- * Counts the failed import jobs and their import feeds for the last day, week and four weeks.
- */
 class DataSyncErrorsImport implements DashletInterface
 {
     private const PERIODS = [

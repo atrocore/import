@@ -167,10 +167,6 @@ Espo.define('import:views/import-configurator-item/fields/name', 'views/fields/e
             return this.params.groupOptions.find(group => group.name === name);
         },
 
-        /**
-         * A field of a subtype is imported on the supertype under the name "<Subtype>_<field>". If no field is selected,
-         * the previous one is kept.
-         */
         actionSelectSubtypeField(previous) {
             const entity = this.model.get('entity');
 
@@ -211,10 +207,6 @@ Espo.define('import:views/import-configurator-item/fields/name', 'views/fields/e
             });
         },
 
-        /**
-         * The defs of a field of a subtype imported on the supertype under the name "<Subtype>_<field>", as the server
-         * gives them. Null if the field cannot be imported.
-         */
         getSubtypeFieldDefs(name) {
             const pos = name.indexOf('_');
             const subtype = name.slice(0, pos);

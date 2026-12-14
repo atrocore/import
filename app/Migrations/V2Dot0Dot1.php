@@ -20,17 +20,10 @@ use Doctrine\DBAL\Schema\Schema;
 
 class V2Dot0Dot1 extends Base
 {
-    /**
-     * The scheduled job types of the module and the action types that replace them: the type of the action, its unique
-     * key and the columns of its subtype table filled from the columns of the scheduled job.
-     */
     protected const TYPES = [
         'ImportFeed' => ['type' => 'import', 'uniqueKey' => null, 'columns' => ['import_feed_id' => 'import_feed_id']],
     ];
 
-    /**
-     * The tables of the new action subtypes with their link columns.
-     */
     protected const NEW_SUBTYPES = [];
 
     public function getMigrationDateTime(): ?\DateTime
@@ -38,9 +31,6 @@ class V2Dot0Dot1 extends Base
         return new \DateTime('2026-12-01 20:00:00');
     }
 
-    /**
-     * A scheduled job always executes an action: every scheduled job of an import feed is replaced by an action of the type "import".
-     */
     public function up(): void
     {
         $fromSchema = $this->getCurrentSchema();
@@ -185,9 +175,6 @@ class V2Dot0Dot1 extends Base
         return $prefix . strtoupper($name);
     }
 
-    /**
-     * A time-ordered UUID (version 7).
-     */
     protected function generateId(): string
     {
         $bytes = random_bytes(16);

@@ -16,9 +16,6 @@ namespace Import\AfterInstall;
 use Atro\Core\ModuleManager\AfterInstallInterface;
 use Atro\Core\Templates\Repositories\ReferenceData;
 
-/**
- * Creates the email template that lists the failed import executions.
- */
 class CreateFailedImportTemplate implements AfterInstallInterface
 {
     public static function getSortOrder(): int

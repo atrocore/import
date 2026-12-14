@@ -126,7 +126,6 @@ class ImportTypeHttpJobCreator extends AbstractJob implements JobInterface
                 $iteration = 0;
                 while (true) {
                     if ($iteration > 2000) {
-                        // stop if too many iterations. maybe something wrong
                         break;
                     }
 
@@ -151,7 +150,6 @@ class ImportTypeHttpJobCreator extends AbstractJob implements JobInterface
                     ];
 
                     if (!$this->importFeedFileHasData($importFeed, $attachment)) {
-                        // stop because no results
                         break;
                     } else if ($importFeed->get('processingType') === 'configurator') {
                         $parsedData = $this->parseImportFeedFile($importFeed, $attachment);
@@ -165,7 +163,6 @@ class ImportTypeHttpJobCreator extends AbstractJob implements JobInterface
                             if (!empty($identifier->get('column')[0])) {
                                 foreach ($parsedData as $row) {
                                     if (!array_key_exists($identifier->get('column')[0], $row)) {
-                                        // stop because not identifier
                                         break 3;
                                     }
                                 }
@@ -399,7 +396,6 @@ class ImportTypeHttpJobCreator extends AbstractJob implements JobInterface
 
         $fileId = $this->getService('File')->moveLocalFileToFileEntity($input, $tmpFile);
 
-        // delete all tmp files
         Util::removeDir($tmpDir);
 
         $payload = isset($data[0]['payload']) ? json_decode(json_encode($data[0]['payload'])) : new \stdClass();
@@ -434,7 +430,6 @@ class ImportTypeHttpJobCreator extends AbstractJob implements JobInterface
         string $enclosure = '"'
     ): void
     {
-        // Collect all unique headers across all files
         $allHeaders = [];
         foreach ($files as $file) {
             if (($handle = fopen($file, 'r')) !== false) {
@@ -446,11 +441,9 @@ class ImportTypeHttpJobCreator extends AbstractJob implements JobInterface
             }
         }
 
-        // Open the output file and write the unified headers
         $outputHandle = fopen($outputFile, 'w');
         fputcsv($outputHandle, $allHeaders, $delimiter, $enclosure); // Write headers
 
-        // Stream each file row-by-row to the output file
         foreach ($files as $file) {
             if (($handle = fopen($file, 'r')) !== false) {
                 $headers = fgetcsv($handle, 0, $delimiter, $enclosure);
