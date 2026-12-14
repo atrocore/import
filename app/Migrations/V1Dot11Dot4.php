@@ -25,8 +25,6 @@ class V1Dot11Dot4 extends Base
 
     public function up(): void
     {
-        // Extend the V2Dot3Dot5 system_name rename to import_configurator_item.name.
-        // Fix items where name starts with the attribute ID (the fallback prefix when code was empty).
         try {
             $items = $this->getDbal()->createQueryBuilder()
                 ->select('i.id', 'i.name', 'i.entity_attribute_id', 'a.system_name')

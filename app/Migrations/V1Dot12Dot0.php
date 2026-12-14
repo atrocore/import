@@ -38,8 +38,6 @@ class V1Dot12Dot0 extends Base
                 $data = [];
             }
 
-            // Already migrated (or never had the old flag) - skip, so re-running this migration
-            // never stomps a headerRowNumber/dataStartRowNumber value set since.
             if (!array_key_exists('feedFields', $data) || !array_key_exists('isFileHeaderRow', $data['feedFields'])) {
                 continue;
             }

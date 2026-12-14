@@ -61,9 +61,6 @@ class ImportJobCreator extends AbstractJob implements JobInterface
         /** @var \Atro\Services\File $fileService */
         $fileService = $serviceFactory->create('File');
 
-        // a caller can force these instead of trusting the feed's own configuration - e.g. database-type
-        // feeds don't expose headerRowNumber/dataStartRowNumber at all, so ImportTypeDatabaseJobCreator
-        // passes the generated file's actual (fixed) layout through the payload
         $headerRowNumber = (int)($data['headerRowNumber'] ?? $importFeed->get('headerRowNumber') ?? 0);
         $dataStartRowNumber = (int)($data['dataStartRowNumber'] ?? $importFeed->get('dataStartRowNumber') ?? 1);
 
@@ -103,10 +100,6 @@ class ImportJobCreator extends AbstractJob implements JobInterface
 
             $jobAttachmentId = $fileService->createFileViaContents($input, $fileParser->createFileContent($part));
 
-            // this part file was assembled with its own header copied to row 1 (gap rows already
-            // dropped, see $header/$offset above), regardless of where the feed's own header sits -
-            // tell prepareJobData about the part file's actual layout so it resolves sourceFields
-            // (and offset) against row 1, not against the feed's original, possibly non-adjacent one
             $partHeaderRowNumber = $headerRowNumber > 0 ? 1 : 0;
             $partDataStartRowNumber = $headerRowNumber > 0 ? 2 : 1;
 

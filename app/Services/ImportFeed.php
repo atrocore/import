@@ -91,7 +91,6 @@ class ImportFeed extends Base
                 $qb->leftJoin('a', $conn->quoteIdentifier('channel'), 'c', 'c.id=a.channel_id');
             }
 
-            // the settings of the attribute types, such as the options of an enum, are in the tables of the subtypes
             $converter = $this->getAttributeFieldConverter();
             $converter->joinSubtypes($qb, 'a');
 
@@ -117,10 +116,6 @@ class ImportFeed extends Base
         }
     }
 
-    /**
-     * The fields of the subtypes imported by the feed, named "<Subtype>_<field>", become the fields of its entity, the
-     * supertype, as the attributes do.
-     */
     public function putSubtypeFieldsToMetadata(string $importFeedId): void
     {
         $importFeed = $this->getEntityManager()->getEntity('ImportFeed', $importFeedId);
@@ -133,10 +128,6 @@ class ImportFeed extends Base
         }
     }
 
-    /**
-     * Makes a field of a subtype, named "<Subtype>_<field>", a field of the supertype. False if the name is not the one of
-     * a field of a subtype that can be imported.
-     */
     public function putSubtypeFieldToMetadata(string $entityName, string $name): bool
     {
         $subtypeField = $this->getMetadata()->getSubtypeField($entityName, $name);
@@ -158,7 +149,6 @@ class ImportFeed extends Base
             $this->getMetadata()->get(['entityDefs', $subtype, 'links', $field], [])
         );
 
-        // the field is written by the import
         unset($fieldDefs['readOnly']);
 
         $fieldDefs['subtype'] = $subtype;
@@ -921,10 +911,6 @@ class ImportFeed extends Base
             $locale = $this->getEntityManager()->getEntity('Locale', $exportFeed->get('localeId'));
         }
 
-        // The last export header row is the one whose text the system also uses internally as
-        // the column's "real" name (see Export\ExportTypes\Simple::storeCsvFile()) - so
-        // it's the row whose values line up with Source Fields here. With no header row at all
-        // (0), there's nothing to match column names against, so no mapping can be derived.
         $numberOfHeaders = (int)($exportFeed->get('numberOfHeaders') ?? 0);
         $headerTextField = $numberOfHeaders > 0 ? "headerText{$numberOfHeaders}" : null;
 
@@ -978,13 +964,11 @@ class ImportFeed extends Base
         $attachment->nullValue = $exportFeed->get('nullValue');
         $attachment->markForNoRelation = $exportFeed->get('markForNoRelation');
         $attachment->markForUnlinkedAttribute = $exportFeed->get('markForUnlinkedAttribute');
-        // the folder is required, it is named after the id of the feed
         $attachment->folderId = $this->createImportFileFolderFromId($attachment->id)->get('id');
         if (!empty($locale)) {
             $attachment->thousandSeparator = $locale->get('thousandSeparator');
             $attachment->decimalMark = $locale->get('decimalMark');
         }
-        // an import feed is created via its subtype
         $importFeedId = $this->getServiceFactory()->create('ImportFeedTypeSimple')->createEntity($attachment);
         $importFeed = $this->getEntityManager()->getEntity('ImportFeed', $importFeedId);
 

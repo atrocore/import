@@ -18,9 +18,6 @@ use Atro\Core\Exceptions\BadRequest;
 use Atro\Core\Templates\Repositories\Subtype;
 use Espo\ORM\Entity;
 
-/**
- * An HTTP import feed imports the responses of the requests of its connection.
- */
 class ImportFeedTypeHttp extends Subtype
 {
     protected function beforeSave(Entity $entity, array $options = [])

@@ -48,9 +48,7 @@ class Module extends AbstractModule
     public function getEntityTypeHandlerExcludes(): array
     {
         return [
-            // ImportConfiguratorItem — all mutation and listing is managed via ImportFeed
             ListHandler::class       => ['ImportConfiguratorItem'],
-            // ImportJob — direct creation is not allowed; use /ImportFeed/action/runImport
             CreateHandler::class     => ['ImportJob']
         ];
     }

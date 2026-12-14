@@ -33,9 +33,6 @@ class ImportConfiguratorItem extends Base
         return $type;
     }
 
-    /**
-     * The names of the fields imported by the configurator items of the import feed.
-     */
     public function getNames(string $importFeedId): array
     {
         return $this->getDbal()->createQueryBuilder()
@@ -60,14 +57,12 @@ class ImportConfiguratorItem extends Base
             ->create('ImportFeed')
             ->putSubtypeFieldToMetadata((string)$importFeed->get('entity'), (string)$entity->get('name'));
 
-        // a record is found by the fields of the supertype only
         if ($isSubtypeField && !empty($entity->get('entityIdentifier'))) {
             throw new BadRequest($this->container->get('language')->translate('subtypeFieldCannotBeIdentifier', 'exceptions', 'ImportConfiguratorItem'));
         }
 
         $this->checkIfVirtualFieldIsIdentifier($entity, $importFeed);
 
-        // an identifier is used to find the related record, it cannot be created at the same time
         if (!empty($entity->get('entityIdentifier'))) {
             $entity->set('createIfNotExist', false);
         }
@@ -120,7 +115,6 @@ class ImportConfiguratorItem extends Base
             if ($isIdentifier === true && $isVirtualField === true) {
                 $isParentField = $configuratorFieldName === 'parent' && $this->getMetadata()->get(['scopes', $importFeedEntity->get('entity'), 'type']) === 'Hierarchy';
 
-                // allow parent field only for hierarchy
                 if (!$isParentField) {
                     throw new BadRequest('Virtual field should not be set as identifier');
                 }

@@ -62,9 +62,6 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
             throw new BadRequest($this->translate('noSuchFile', 'exceptions', 'ImportFeed'));
         }
 
-        // a caller can tell us the attachment's own row layout differs from the feed's configured
-        // one - e.g. ImportJobCreator hands us a split part file whose header (if any) was already
-        // normalized to row 1, regardless of where it sat in the original file
         $headerRowNumber    = $headerRowNumber ?? $feed->getHeaderRowNumber();
         $dataStartRowNumber = $dataStartRowNumber ?? $feed->getDataStartRowNumber();
 
@@ -222,8 +219,6 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
 
         $this->createConvertedFileForJob($importJobId, $data);
 
-        // the converted file is always structured header-then-data (no gap rows), regardless
-        // of the original file's headerRowNumber/dataStartRowNumber, so start reading it fresh
         $data['offset'] = 0;
 
         $importJob = $this->getEntityById('ImportJob', $importJobId);
@@ -623,8 +618,6 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
         $fileParser = $this->getFileParser('CSV');
         $fileParser->setData($data);
 
-        // the converted file always has a header (its rows are always field-keyed), regardless of
-        // the original file's headerRowNumber, so it only needs stripping on the first read
         $includedHeaderRow = $data['offset'] === 0;
 
         /** @var \Atro\Entities\File $file */
@@ -642,8 +635,6 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
         $data['offset'] = $data['offset'] + $data['limit'];
 
         if ($includedHeaderRow) {
-            // sourceFields is only derivable while $fileData[0] is still the header row; on later
-            // batches it's an ordinary data row, so sourceFields is reused as-is instead
             $fileParser->setData(array_merge($data, ['fileData' => $fileData, 'headerRowNumber' => 1]));
             $data['sourceFields'] = $fileParser->getFileColumns($file);
 
@@ -700,8 +691,6 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
          */
         if (in_array($data['fileFormat'], ['CSV', 'Excel'])) {
             if (empty($data['sourceFields'])) {
-                // resolve columns from the header row directly, independent of this batch's
-                // own read position (the header may not be adjacent to the data range at all)
                 $fileParser->setData($data);
                 $data['sourceFields'] = $fileParser->getFileColumns($attachment);
             }
@@ -820,10 +809,6 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
         return null;
     }
 
-    /**
-     * A record of a subtype is a record of its supertype, so the identifier of a new record can be taken by a record
-     * of another subtype.
-     */
     protected function checkRecordOfAnotherSubtype(string $entityName, array $where): void
     {
         if (empty($where)) {
@@ -838,7 +823,6 @@ class ImportTypeSimple extends AbstractJob implements JobInterface
         $supertypeName = $repository->getSupertypeName();
         $supertypeRepository = $this->getEntityManager()->getRepository($supertypeName);
 
-        // the identifier has to be a field of the supertype
         $seed = $supertypeRepository->get();
         foreach (array_keys($where) as $attribute) {
             if (!$seed->hasAttribute($attribute)) {

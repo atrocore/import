@@ -21,9 +21,6 @@ use Import\ProcessingTypes\AbstractProcessingType;
 
 class Metadata extends AbstractMetadataListener
 {
-    /**
-     * The fields of the import feed are changed before the subtypes get them.
-     */
     public function loadData(Event $event): void
     {
         $data = $event->getArgument('data');
@@ -143,9 +140,6 @@ class Metadata extends AbstractMetadataListener
         $event->setArgument('data', $data);
     }
 
-    /**
-     * A record of an import feed is shown via its subtype record with the views and the panels of the import feed.
-     */
     protected function prepareSubtypeClientDefs(array &$data): void
     {
         $clientDefs = $data['clientDefs']['ImportFeed'] ?? [];
@@ -166,9 +160,6 @@ class Metadata extends AbstractMetadataListener
         }
     }
 
-    /**
-     * The settings of the import actions are stored in the table of their subtype.
-     */
     protected function getImportActionSettings(): array
     {
         try {

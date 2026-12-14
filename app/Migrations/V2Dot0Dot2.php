@@ -31,9 +31,6 @@ class V2Dot0Dot2 extends Base
         $this->migrateImportFeed();
     }
 
-    /**
-     * The table of the headers of the HTTP request import feeds. It exists when the module Import HTTP was installed.
-     */
     protected function createHeaderTable(): void
     {
         $fromSchema = $this->getCurrentSchema();
@@ -49,10 +46,6 @@ class V2Dot0Dot2 extends Base
         }
     }
 
-    /**
-     * The HTTP import feeds are a subtype of ImportFeed: the connection and the request are moved to the table of the
-     * subtype, when they are not there yet.
-     */
     protected function migrateImportFeed(): void
     {
         $subtypes = [
@@ -95,10 +88,6 @@ class V2Dot0Dot2 extends Base
         }
     }
 
-    /**
-     * A table of an entity of the type Base: the system fields, the given fields and an index on the name, on the
-     * system links and on the given links.
-     */
     protected function createEntityTable(Schema $schema, string $tableName, array $columns, array $linkColumns = []): void
     {
         if ($schema->hasTable($tableName)) {
@@ -123,10 +112,6 @@ class V2Dot0Dot2 extends Base
         }
     }
 
-    /**
-     * The settings of an import feed type: a setting was stored in a column of the import feed table or in the
-     * "feedFields" of the "data" field.
-     */
     protected function getFeedSettings(array $record, array $columns): array
     {
         $data = @json_decode((string)($record['data'] ?? ''), true);
@@ -140,10 +125,6 @@ class V2Dot0Dot2 extends Base
         return $settings;
     }
 
-    /**
-     * The table of a subtype: the id of the supertype record, which links the subtype record to it and removes it
-     * together with it, the columns of the subtype fields.
-     */
     protected function createSubtypeTable(Schema $schema, string $supertypeTable, string $type, array $columns): void
     {
         $tableName = $this->getSubtypeTableName($supertypeTable, $type);

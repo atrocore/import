@@ -122,7 +122,6 @@ class Import extends AbstractAction
         $service->runImport($importFeed->get('id'), $attachmentId, empty($payload) ? null : json_decode(json_encode($payload)));
 
         if (empty($payload['executeNow'])) {
-            // a job that creates the import jobs is waiting in the queue
             $this->markExecutionDone($execution);
 
             return ActionResultDTO::queued();

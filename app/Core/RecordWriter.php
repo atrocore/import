@@ -16,11 +16,6 @@ namespace Import\Core;
 use Atro\Core\Container;
 use Atro\Core\Exceptions\BadRequest;
 
-/**
- * Creates and updates the imported records. A record of an entity with subtypes is written via its subtype record:
- * the subtype is defined by the type given for the record, which is required and cannot be changed. The fields of the
- * subtypes are given named "<Subtype>_<field>": the ones of the subtype of the record are written, the others are not.
- */
 class RecordWriter
 {
     private array $services = [];
@@ -41,7 +36,6 @@ class RecordWriter
             throw new BadRequest(sprintf($this->translate('noSuchType'), $type));
         }
 
-        // a subtype record has the id of the record
         return (string)$this->getService($subtype)->createEntity($this->prepareSubtypeInput($entityName, $subtype, $input));
     }
 
@@ -58,7 +52,6 @@ class RecordWriter
             throw new BadRequest($this->translate('typeCannotBeChanged'));
         }
 
-        // a record of the type of a module that is not installed has no subtype record
         $subtypeRecord = $record?->getSubtype();
         if (empty($subtypeRecord)) {
             return $this->getService($entityName)->updateEntity($id, $this->prepareSubtypeInput($entityName, null, $input));
@@ -84,10 +77,6 @@ class RecordWriter
         return $type;
     }
 
-    /**
-     * The input for the given subtype of the supertype: its fields, named "<Subtype>_<field>", are given under their own
-     * names, the fields of the other subtypes are left out. Without a subtype, all the fields of the subtypes are left out.
-     */
     protected function prepareSubtypeInput(string $supertype, ?string $subtype, \stdClass $input): \stdClass
     {
         $prepared = new \stdClass();
