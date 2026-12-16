@@ -20,6 +20,8 @@ use Doctrine\DBAL\Schema\Schema;
 
 class V2Dot0Dot0 extends Base
 {
+    private const MARKER_FIELDS = ['emptyValue', 'nullValue', 'markForNoRelation', 'markForUnlinkedAttribute', 'skipValue'];
+
     public function getMigrationDateTime(): ?\DateTime
     {
         return new \DateTime('2026-10-30 13:00:00');
@@ -114,6 +116,10 @@ class V2Dot0Dot0 extends Base
         $hasValues = false;
         foreach ($feedColumns as $field => $options) {
             if (!array_key_exists($field, $feedFields) || $feedFields[$field] === null) {
+                if (in_array($field, self::MARKER_FIELDS, true)) {
+                    $qb->set($this->getDbal()->quoteIdentifier($options[0]), 'NULL');
+                    $hasValues = true;
+                }
                 continue;
             }
 
