@@ -98,6 +98,7 @@ class ImportJobCreator extends AbstractJob implements JobInterface
             }
             $input->folderId = $importFeedService->createImportFileFolder($importFeed)->get('id');
 
+            $input->_generated = true;
             $jobAttachmentId = $fileService->createFileViaContents($input, $fileParser->createFileContent($part));
 
             $partHeaderRowNumber = $headerRowNumber > 0 ? 1 : 0;
