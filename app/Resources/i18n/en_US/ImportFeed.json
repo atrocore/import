@@ -142,7 +142,7 @@
     "noEntityFound": "No data record found for the related entity '%s'.",
     "listSeparatorNotAllowed": "The usage of the List Value Separator in the value for the field '%s' is not allowed.",
     "noSuchType": "The type '%s' does not exist.",
-    "typeIsRequired": "The type is required.",
+    "typeIsRequired": "The type is required to import a record of the supertype '%s'.",
     "typeCannotBeChanged": "The type cannot be changed.",
     "urlOrBodyCannotBeFormed": "URL or Request Body cannot be formed, please check your parameters for Offset, Limit and Total records."
   },

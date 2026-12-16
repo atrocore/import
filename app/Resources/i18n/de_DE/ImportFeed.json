@@ -142,6 +142,8 @@
     "listSeparatorNotAllowed": "Die Verwendung des Trennzeichens für Listenwerte im Wert für das Feld '%s' ist nicht erlaubt.",
     "noEntityIdentifier": "Bitte wählen Sie die Identifizierungs-Spalte für den Konfigurator.",
     "noSuchType": "Der Typ '%s' existiert nicht.",
+    "typeIsRequired": "Der Typ ist für den Import eines Datensatzes des Supertyps '%s' erforderlich.",
+    "typeCannotBeChanged": "Der Typ kann nicht geändert werden.",
     "urlOrBodyCannotBeFormed": "URL oder Request Body kann nicht gebildet werden, bitte überprüfen Sie Ihre Parameter für Offset, Limit und Total Records."
   },
   "options": {

@@ -139,6 +139,8 @@
     "listSeparatorNotAllowed": "Użycie separatora wartości listy w wartości pola '%s' jest niedozwolone.",
     "noEntityIdentifier": "Proszę wybrać kolumnę Identyfikator dla konfiguratora.",
     "noSuchType": "Typ '%s' nie istnieje.",
+    "typeIsRequired": "Typ jest wymagany do importu rekordu typu nadrzędnego '%s'.",
+    "typeCannotBeChanged": "Typu nie można zmienić.",
     "cannotDetermineRecordToDelete": "Nie można określić, który rekord należy usunąć, ponieważ znaleziono więcej niż jeden pasujący rekord. Sprawdź konfigurację kanału importu lub usuń zduplikowane rekordy w systemie.",
     "noRecordsFoundForWithFilter": "Nie znaleziono rekordów w encji '%s' z: %s i filtrem dla pola '%s'.",
     "urlOrBodyCannotBeFormed": "Nie można utworzyć adresu URL lub treści żądania, proszę sprawdzić parametry dla rekordów Offset, Limit i Total."

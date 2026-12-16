@@ -142,6 +142,8 @@
     "listSeparatorNotAllowed": "L'utilisation du séparateur de valeur de liste dans la valeur du champ \"%s\" n'est pas autorisée.",
     "noEntityIdentifier": "Veuillez choisir la colonne Identifiant pour le configurateur.",
     "noSuchType": "Le type « %s » n’existe pas.",
+    "typeIsRequired": "Le type est obligatoire pour importer un enregistrement du supertype « %s ».",
+    "typeCannotBeChanged": "Le type ne peut pas être modifié.",
     "urlOrBodyCannotBeFormed": "L'URL ou le corps de la requête ne peut pas être formé, veuillez vérifier vos paramètres pour le décalage, la limite et le total des enregistrement."
   },
   "options": {

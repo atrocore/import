@@ -141,6 +141,8 @@
     "noEntityFound": "A(z) „%s” kapcsolódó entitáshoz nem található adatrekord.",
     "listSeparatorNotAllowed": "A listaérték-elválasztó használata nem engedélyezett a(z) „%s” mező értékében.",
     "noSuchType": "A(z) „%s” típus nem létezik.",
+    "typeIsRequired": "A típus megadása kötelező a(z) „%s” szupertípus rekordjának importálásához.",
+    "typeCannotBeChanged": "A típus nem módosítható.",
     "urlOrBodyCannotBeFormed": "Az URL vagy a kérés törzse nem állítható elő. Ellenőrizze az Eltolás, a Korlát és az Összes rekord paramétereket."
   },
   "options": {

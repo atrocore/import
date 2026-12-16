@@ -142,6 +142,8 @@
     "listSeparatorNotAllowed": "Використання роздільника значень списку в значенні поля '%s' не допускається.",
     "noEntityIdentifier": "Будь ласка, виберіть стовпчик Ідентифікатор для конфігуратора.",
     "noSuchType": "Тип «%s» не існує.",
+    "typeIsRequired": "Тип обов’язковий для імпорту запису надтипу «%s».",
+    "typeCannotBeChanged": "Тип не можна змінити.",
     "urlOrBodyCannotBeFormed": "URL або Request Body не можна сформувати, будь ласка перевірте параметри Offset, Limit та Total records."
   },
   "options": {

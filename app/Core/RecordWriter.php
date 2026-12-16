@@ -30,7 +30,7 @@ class RecordWriter
             return $this->getService($entityName)->createEntity($input);
         }
 
-        $type = $this->getType($input);
+        $type = $this->getType($entityName, $input);
         $subtype = $entityName . 'Type' . ucfirst($type);
         if ($this->container->get('metadata')->get(['scopes', $subtype, 'type']) !== 'Subtype') {
             throw new BadRequest(sprintf($this->translate('noSuchType'), $type));
@@ -45,7 +45,7 @@ class RecordWriter
             return $this->getService($entityName)->updateEntity($id, $input);
         }
 
-        $type = $this->getType($input);
+        $type = $this->getType($entityName, $input);
 
         $record = $this->container->get('entityManager')->getRepository($entityName)->get($id);
         if (!empty($record) && $type !== (string)$record->get('type')) {
@@ -67,11 +67,14 @@ class RecordWriter
         return !empty($this->container->get('metadata')->get(['scopes', $entityName, 'hasSubtypes']));
     }
 
-    protected function getType(\stdClass $input): string
+    protected function getType(string $entityName, \stdClass $input): string
     {
         $type = (string)($input->type ?? '');
         if ($type === '') {
-            throw new BadRequest($this->translate('typeIsRequired'));
+            throw new BadRequest(sprintf(
+                $this->translate('typeIsRequired'),
+                $this->container->get('language')->translate($entityName, 'scopeNames')
+            ));
         }
 
         return $type;

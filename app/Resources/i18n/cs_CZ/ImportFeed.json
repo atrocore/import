@@ -144,6 +144,8 @@
     "noEntityFound": "Pro související subjekt \"%s\" nebyl nalezen žádný datový záznam.",
     "listSeparatorNotAllowed": "Použití oddělovače hodnot seznamu v hodnotě pole \"%s\" není povoleno.",
     "noSuchType": "Typ '%s' neexistuje.",
+    "typeIsRequired": "Typ je povinný pro import záznamu nadtypu '%s'.",
+    "typeCannotBeChanged": "Typ nelze změnit.",
     "cannotDetermineRecordToDelete": "Nelze určit, který záznam odstranit, protože bylo nalezeno více odpovídajících záznamů. Zkontrolujte konfiguraci importního kanálu nebo v systému odstraňte duplicitní záznamy.",
     "noRecordsFoundForWithFilter": "V entitě '%s' nebyl nalezen žádný záznam s: %s a filtrem pro pole '%s'.",
     "urlOrBodyCannotBeFormed": "URL nebo Tělo požadavku nelze vytvořit, zkontrolujte prosím parametry pro záznamy Offset, Limit a Total."
