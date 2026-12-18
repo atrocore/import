@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Import\ActionTypes;
 
+use Atro\Core\ActionManager;
 use Atro\Core\ActionTypes\AbstractAction;
 use Atro\DTOs\ActionResultDTO;
 use Atro\Entities\ActionExecution;
@@ -108,7 +109,7 @@ class Import extends AbstractAction
             return ActionResultDTO::skipped('The import feed is not active.');
         }
 
-        $payload['executeNow'] = empty($action->get('inBackground'));
+        $payload['executeNow'] = empty($action->get('inBackground')) && ($input->trigger ?? null) !== ActionManager::TRIGGER_SCHEDULED_JOB;
         if (property_exists($input, 'actionSetLinkerId')) {
             $payload['actionSetLinkerId'] = $input->actionSetLinkerId;
 
