@@ -18,9 +18,12 @@ use Atro\Core\Utils\Util;
 use Atro\Listeners\AbstractMetadataListener;
 use Import\Console\CreateImportProcessingType;
 use Import\ProcessingTypes\AbstractProcessingType;
+use Doctrine\DBAL\Connection;
 
 class Metadata extends AbstractMetadataListener
 {
+    public const ACTION_SETTINGS_CACHE_NAME = 'import_action_settings';
+
     public function loadData(Event $event): void
     {
         $data = $event->getArgument('data');
@@ -162,15 +165,17 @@ class Metadata extends AbstractMetadataListener
 
     protected function getImportActionSettings(): array
     {
-        try {
-            $rows = $this->getDbal()->createQueryBuilder()
-                ->select('id, import_feed_id, upload_and_import')
-                ->from('action_type_import')
-                ->fetchAllAssociative();
-        } catch (\Throwable $e) {
-            $rows = [];
-        }
+        return $this->remember(self::ACTION_SETTINGS_CACHE_NAME, function (Connection $dbal) {
+            try {
+                $rows = $dbal->createQueryBuilder()
+                    ->select('id, import_feed_id, upload_and_import')
+                    ->from('action_type_import')
+                    ->fetchAllAssociative();
+            } catch (\Throwable $e) {
+                return null;
+            }
 
-        return array_column($rows, null, 'id');
+            return array_column($rows, null, 'id');
+        }) ?? [];
     }
 }

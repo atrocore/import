@@ -28,4 +28,23 @@ class ActionEntity extends AbstractListener
             $entity->set('sourceEntity', 'ImportJob');
         }
     }
+
+    public function afterSave(Event $event): void
+    {
+        $this->removeSettingsCache();
+    }
+
+    public function afterRemove(Event $event): void
+    {
+        $this->removeSettingsCache();
+    }
+
+    protected function removeSettingsCache(): void
+    {
+        $dataManager = $this->getContainer()->get('dataManager');
+
+        if ($dataManager->isCacheExist(Metadata::ACTION_SETTINGS_CACHE_NAME)) {
+            $dataManager->removeCacheData(Metadata::ACTION_SETTINGS_CACHE_NAME);
+        }
+    }
 }
