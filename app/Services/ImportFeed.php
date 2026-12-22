@@ -242,7 +242,6 @@ class ImportFeed extends Base
             $post->name = $id;
             $post->code = $id;
             $post->parentId = $root->get('id');
-            $post->parentsIds = [$root->get('id')];
 
             $this->getServiceFactory()->create('Folder')->createEntity($post);
 
