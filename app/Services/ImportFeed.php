@@ -185,23 +185,28 @@ class ImportFeed extends Base
                 $entity->set('lastTime', $latestJobsData[$entity->get('id')]['start']);
             }
         }
+    }
 
-        $entity->set('phpCode', null);
-        if ($entity->get('processingType') !== 'configurator') {
-            $fileName = CreateImportProcessingType::DIR . '/' . $entity->get('processingType') . '.php';
-            if (file_exists($fileName)) {
-                $entity->set('phpCode', file_get_contents($fileName));
-            } else {
-                $className = $this->getMetadata()->get(['app', 'processingTypes', $entity->get('processingType'), 'className']) ?? '';
-                if (class_exists($className)) {
-                    try {
-                        $reflection = new \ReflectionClass($className);
-                        $fileName = $reflection->getFileName();
-                        $entity->set('phpCode', file_get_contents($fileName));
-                    } catch (\Throwable $e) {
-                    }
-                }
-            }
+    public function getProcessingTypeCode(string $processingType): ?string
+    {
+        if ($processingType === 'configurator') {
+            return null;
+        }
+
+        $fileName = CreateImportProcessingType::DIR . '/' . $processingType . '.php';
+        if (file_exists($fileName)) {
+            return file_get_contents($fileName);
+        }
+
+        $className = $this->getMetadata()->get(['app', 'processingTypes', $processingType, 'className']) ?? '';
+        if (!class_exists($className)) {
+            return null;
+        }
+
+        try {
+            return file_get_contents((new \ReflectionClass($className))->getFileName());
+        } catch (\Throwable $e) {
+            return null;
         }
     }
 
