@@ -25,7 +25,7 @@ class ImportJobCreator extends AbstractJob implements JobInterface
         $this->runNow($job->getPayload(), $job);
     }
 
-    public function runNow(array $data, Job $job = null): void
+    public function runNow(array $data, ?Job $job = null): void
     {
         $importFeed = $this->getEntityManager()->getRepository('ImportFeed')->get($data['importFeedId']);
         if (empty($importFeed)) {

@@ -19,7 +19,7 @@ use Espo\ORM\Entity;
 
 class ImportConfiguratorItem extends Base
 {
-    public function checkScope(User $user, $data, $action = null, Entity $entity = null, $entityAccessData = array())
+    public function checkScope(User $user, $data, $action = null, ?Entity $entity = null, $entityAccessData = array())
     {
         return $this->getAclManager()->checkScope($user, 'ImportFeed', $action);
     }

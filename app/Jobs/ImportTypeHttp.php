@@ -19,7 +19,7 @@ use Import\Entities\ImportFeed;
 
 class ImportTypeHttp extends \Import\Jobs\ImportTypeSimple implements JobInterface
 {
-    public function runImport(ImportFeed $importFeed, string $attachmentId, \stdClass $payload = null): bool
+    public function runImport(ImportFeed $importFeed, string $attachmentId, ?\stdClass $payload = null): bool
     {
         /** @var \Import\Services\ImportFeed $service */
         $service = $this->getService('ImportFeed');
